@@ -8,7 +8,7 @@ import {
   useListPlugins,
 } from "@workspace/api-client-react";
 import { format } from "date-fns";
-import { ArrowRight, Instagram, Music, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Instagram, Music, ArrowUpRight, Menu, X } from "lucide-react";
 import { FaSpotify, FaBandcamp, FaSoundcloud, FaYoutube } from "react-icons/fa";
 
 // ==========================================
@@ -23,8 +23,17 @@ const ImagePlaceholder = () => (
 // ==========================================
 // NAVIGATION
 // ==========================================
+const NAV_LINKS = [
+  { href: "#tour", label: "Shows" },
+  { href: "#releases", label: "Music" },
+  { href: "#merch", label: "Merch" },
+  { href: "#prints", label: "Prints" },
+  { href: "#plugins", label: "Music Toys" },
+];
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -35,21 +44,50 @@ const Navbar = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/80 backdrop-blur-md border-b border-white/5 py-4" : "bg-transparent py-6"
+        scrolled || menuOpen
+          ? "bg-background/90 backdrop-blur-md border-b border-white/5 py-4"
+          : "bg-transparent py-6"
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <a href="#home" className="text-xl font-serif italic font-black rainbow-text">
           Sammy Tweedy
         </a>
+
+        {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide rainbow-nav">
-          <a href="#tour">Shows</a>
-          <a href="#releases">Music</a>
-          <a href="#merch">Merch</a>
-          <a href="#prints">Prints</a>
-          <a href="#plugins">Music Toys</a>
+          {NAV_LINKS.map(({ href, label }) => (
+            <a key={href} href={href}>{label}</a>
+          ))}
         </nav>
+
+        {/* Mobile hamburger */}
+        <button
+          className="md:hidden p-2 text-white/80 hover:text-white transition-colors"
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </div>
+
+      {/* Mobile dropdown */}
+      {menuOpen && (
+        <nav className="md:hidden border-t border-white/5 mt-2">
+          <div className="rainbow-nav flex flex-col items-start gap-0 px-6 py-4">
+            {NAV_LINKS.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                className="py-3 text-base font-medium tracking-wide w-full border-b border-white/5 last:border-0"
+                onClick={() => setMenuOpen(false)}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 };

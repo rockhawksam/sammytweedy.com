@@ -8,7 +8,7 @@ import {
   useListPlugins,
 } from "@workspace/api-client-react";
 import { format } from "date-fns";
-import { ArrowRight, Instagram, Twitter, Music, Play, ShoppingBag, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Instagram, Music, ArrowUpRight } from "lucide-react";
 import { FaSpotify, FaBandcamp, FaSoundcloud, FaYoutube } from "react-icons/fa";
 
 // ==========================================
@@ -378,22 +378,19 @@ const Footer = () => {
         <h2 className="text-3xl font-serif italic font-black rainbow-text mb-8">Sammy Tweedy</h2>
         
         <div className="flex gap-6 mb-12">
-          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+          <a href="https://www.instagram.com/sammytweedy/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
             <Instagram size={20} />
           </a>
-          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
-            <Twitter size={20} />
-          </a>
-          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+          <a href="https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
             <FaSpotify size={20} />
           </a>
-          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+          <a href="https://sammytweedy.bandcamp.com/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
             <FaBandcamp size={20} />
           </a>
-          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+          <a href="https://soundcloud.com/sammy-tweedy" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
             <FaSoundcloud size={20} />
           </a>
-          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+          <a href="https://www.youtube.com/@sammytweedy" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
             <FaYoutube size={20} />
           </a>
         </div>

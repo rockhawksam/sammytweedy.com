@@ -69,7 +69,7 @@ const Hero = () => {
         </h1>
         
         <p className="text-xl md:text-2xl text-neutral-400 mb-12 max-w-2xl font-light leading-relaxed">
-          Musician, photographer, and creative. <br className="hidden md:block"/> Get updates on new releases, tour dates, and prints.
+          Musician and artist. <br className="hidden md:block"/> Get updates on upcoming developments, releases, and products.
         </p>
         
         <form 

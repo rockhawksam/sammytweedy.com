@@ -106,7 +106,7 @@ const TourDates = () => {
   return (
     <section id="tour" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Tour Dates</h2>
+        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Upcoming Shows</h2>
         
         {isLoading ? (
           <div className="space-y-4">
@@ -163,7 +163,7 @@ const Releases = () => {
     <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex items-end justify-between mb-12">
-          <h2 className="text-4xl md:text-5xl font-serif italic font-bold">Releases</h2>
+          <h2 className="text-4xl md:text-5xl font-serif italic font-bold">Music</h2>
         </div>
         
         {isLoading ? (
@@ -282,7 +282,7 @@ const MerchAndPrints = () => {
 
       <section id="prints" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
         <div className="container mx-auto px-6 md:px-12">
-          <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Photography Prints</h2>
+          <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Prints</h2>
           {isLoadingPrints ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse"></div>)}
@@ -305,7 +305,7 @@ const Plugins = () => {
   return (
     <section id="plugins" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Audio Plugins</h2>
+        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Music Toys</h2>
         
         {isLoading ? (
           <div className="space-y-6">

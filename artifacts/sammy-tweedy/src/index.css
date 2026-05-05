@@ -154,3 +154,25 @@
   color: transparent;
   animation: rainbow 20s infinite linear;
 }
+
+/* One continuous rainbow flowing across the whole nav row */
+.rainbow-nav {
+  background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet, indigo, blue, green, yellow, orange, red);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: rainbow 20s infinite linear;
+}
+
+.rainbow-nav a {
+  -webkit-text-fill-color: inherit;
+  color: inherit;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.rainbow-nav a:hover {
+  opacity: 0.6;
+}

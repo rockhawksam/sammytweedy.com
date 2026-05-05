@@ -43,11 +43,11 @@ const Navbar = () => {
           Sammy Tweedy
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
-          <a href="#tour" className="hover:text-primary/70 transition-colors">Tour</a>
-          <a href="#releases" className="hover:text-primary/70 transition-colors">Releases</a>
-          <a href="#merch" className="hover:text-primary/70 transition-colors">Merch</a>
-          <a href="#prints" className="hover:text-primary/70 transition-colors">Prints</a>
-          <a href="#plugins" className="hover:text-primary/70 transition-colors">Plugins</a>
+          <a href="#tour" className="rainbow-text hover:opacity-70 transition-opacity">Shows</a>
+          <a href="#releases" className="rainbow-text hover:opacity-70 transition-opacity">Music</a>
+          <a href="#merch" className="rainbow-text hover:opacity-70 transition-opacity">Merch</a>
+          <a href="#prints" className="rainbow-text hover:opacity-70 transition-opacity">Prints</a>
+          <a href="#plugins" className="rainbow-text hover:opacity-70 transition-opacity">Music Toys</a>
         </nav>
       </div>
     </header>

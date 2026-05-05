@@ -1,0 +1,431 @@
+import React, { useState, useEffect } from "react";
+import { Link } from "wouter";
+import {
+  useListTourDates,
+  useListReleases,
+  useListMerch,
+  useListPrints,
+  useListPlugins,
+} from "@workspace/api-client-react";
+import { format } from "date-fns";
+import { ArrowRight, Instagram, Twitter, Music, Play, ShoppingBag, ArrowUpRight } from "lucide-react";
+import { FaSpotify, FaBandcamp, FaSoundcloud, FaYoutube } from "react-icons/fa";
+
+// ==========================================
+// PLACEHOLDER COMPONENTS
+// ==========================================
+const ImagePlaceholder = () => (
+  <div className="w-full h-full bg-gradient-to-br from-neutral-800 to-neutral-900 flex items-center justify-center border border-white/5">
+    <div className="w-12 h-12 rounded-full bg-white/5 blur-xl"></div>
+  </div>
+);
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+const Navbar = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? "bg-background/80 backdrop-blur-md border-b border-white/5 py-4" : "bg-transparent py-6"
+      }`}
+    >
+      <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
+        <a href="#home" className="text-xl font-serif italic font-black rainbow-text">
+          Sammy Tweedy
+        </a>
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+          <a href="#tour" className="hover:text-primary/70 transition-colors">Tour</a>
+          <a href="#releases" className="hover:text-primary/70 transition-colors">Releases</a>
+          <a href="#merch" className="hover:text-primary/70 transition-colors">Merch</a>
+          <a href="#prints" className="hover:text-primary/70 transition-colors">Prints</a>
+          <a href="#plugins" className="hover:text-primary/70 transition-colors">Plugins</a>
+        </nav>
+      </div>
+    </header>
+  );
+};
+
+// ==========================================
+// HERO
+// ==========================================
+const Hero = () => {
+  return (
+    <section id="home" className="min-h-screen flex items-center justify-center pt-24 pb-12 relative overflow-hidden">
+      {/* Background glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-white/5 rounded-full blur-[120px] pointer-events-none opacity-50"></div>
+      
+      <div className="container mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center text-center max-w-4xl">
+        <h1 className="text-6xl md:text-8xl lg:text-9xl font-black italic font-serif rainbow-text mb-8 leading-tight">
+          Sammy Tweedy
+        </h1>
+        
+        <p className="text-xl md:text-2xl text-neutral-400 mb-12 max-w-2xl font-light leading-relaxed">
+          Musician, photographer, and creative. <br className="hidden md:block"/> Get updates on new releases, tour dates, and prints.
+        </p>
+        
+        <form 
+          action="https://spencertweedy.us7.list-manage.com/subscribe/post?u=be58663a738e69f01b03e256c&id=f5bc5c3c4e" 
+          method="post" 
+          target="_blank"
+          className="w-full max-w-md flex flex-col sm:flex-row gap-3"
+        >
+          <input 
+            type="email" 
+            name="EMAIL" 
+            placeholder="Email address" 
+            required 
+            className="flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all font-sans"
+          />
+          <button 
+            type="submit"
+            className="bg-white text-black font-semibold rounded-full px-8 py-4 hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2"
+          >
+            Subscribe <ArrowRight size={18} />
+          </button>
+        </form>
+      </div>
+    </section>
+  );
+};
+
+// ==========================================
+// TOUR DATES
+// ==========================================
+const TourDates = () => {
+  const { data: tourDates, isLoading } = useListTourDates();
+
+  return (
+    <section id="tour" className="py-24 md:py-32 border-t border-white/5">
+      <div className="container mx-auto px-6 md:px-12 max-w-5xl">
+        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Tour Dates</h2>
+        
+        {isLoading ? (
+          <div className="space-y-4">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="h-20 bg-white/5 rounded-xl animate-pulse"></div>
+            ))}
+          </div>
+        ) : !tourDates?.length ? (
+          <p className="text-neutral-500 italic">No upcoming tour dates at the moment.</p>
+        ) : (
+          <div className="flex flex-col gap-4">
+            {tourDates.map(date => (
+              <div key={date.id} className="group relative flex flex-col md:flex-row md:items-center justify-between p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-all">
+                <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-12 mb-6 md:mb-0">
+                  <div className="text-xl md:text-2xl font-serif italic text-primary/80 w-32">
+                    {format(new Date(date.date), "MMM d, yyyy")}
+                  </div>
+                  <div>
+                    <div className="text-lg font-bold">{date.venue}</div>
+                    <div className="text-neutral-400">{date.city}</div>
+                  </div>
+                </div>
+                
+                <div>
+                  {date.isSoldOut ? (
+                    <span className="inline-block px-4 py-2 bg-white/10 text-neutral-400 rounded-full text-sm font-medium">Sold Out</span>
+                  ) : date.ticketUrl ? (
+                    <a 
+                      href={date.ticketUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-block px-6 py-3 border border-white/20 rounded-full text-sm font-medium hover:bg-white hover:text-black transition-all"
+                    >
+                      Tickets
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+// ==========================================
+// RELEASES
+// ==========================================
+const Releases = () => {
+  const { data: releases, isLoading } = useListReleases();
+
+  return (
+    <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
+      <div className="container mx-auto px-6 md:px-12">
+        <div className="flex items-end justify-between mb-12">
+          <h2 className="text-4xl md:text-5xl font-serif italic font-bold">Releases</h2>
+        </div>
+        
+        {isLoading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {[1, 2, 3, 4].map(i => (
+              <div key={i} className="aspect-square bg-white/5 rounded-2xl animate-pulse"></div>
+            ))}
+          </div>
+        ) : !releases?.length ? (
+          <p className="text-neutral-500 italic">No releases found.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {releases.map(release => (
+              <div key={release.id} className="group cursor-pointer">
+                <div className="aspect-square rounded-2xl overflow-hidden mb-6 relative border border-white/10">
+                  {release.coverImageUrl ? (
+                    <img 
+                      src={release.coverImageUrl} 
+                      alt={release.title} 
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <ImagePlaceholder />
+                  )}
+                  
+                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                    {release.spotifyUrl && (
+                      <a href={release.spotifyUrl} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+                        <FaSpotify size={20} />
+                      </a>
+                    )}
+                    {release.appleMusicUrl && (
+                      <a href={release.appleMusicUrl} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+                        <Music size={20} />
+                      </a>
+                    )}
+                    {release.bandcampUrl && (
+                      <a href={release.bandcampUrl} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+                        <FaBandcamp size={20} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="text-xs uppercase tracking-widest text-primary/60 font-bold">{release.type}</span>
+                  <span className="text-xs text-neutral-500">{format(new Date(release.releaseDate), "yyyy")}</span>
+                </div>
+                <h3 className="text-xl font-bold font-serif italic mb-1">{release.title}</h3>
+                {release.description && <p className="text-sm text-neutral-400 line-clamp-2">{release.description}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+// ==========================================
+// MERCH & PRINTS
+// ==========================================
+const MerchAndPrints = () => {
+  const { data: merch, isLoading: isLoadingMerch } = useListMerch();
+  const { data: prints, isLoading: isLoadingPrints } = useListPrints();
+
+  const renderGrid = (items: any[], type: 'merch' | 'print') => (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {items.map(item => (
+        <a 
+          key={item.id} 
+          href={item.buyUrl || '#'} 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="group block"
+        >
+          <div className="aspect-[4/5] rounded-2xl overflow-hidden mb-6 border border-white/5 bg-white/[0.02]">
+            {item.imageUrl ? (
+              <img 
+                src={item.imageUrl} 
+                alt={item.name} 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            ) : (
+              <ImagePlaceholder />
+            )}
+          </div>
+          <div className="flex justify-between items-start">
+            <div>
+              <h3 className="text-xl font-bold font-serif mb-1">{item.name}</h3>
+              {item.category && <p className="text-sm text-neutral-500 mb-2">{item.category}</p>}
+              <p className="text-lg text-primary/80">${item.price}</p>
+            </div>
+            <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
+              <ArrowUpRight size={18} />
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  );
+
+  return (
+    <>
+      <section id="merch" className="py-24 md:py-32 border-t border-white/5">
+        <div className="container mx-auto px-6 md:px-12">
+          <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Merch</h2>
+          {isLoadingMerch ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse"></div>)}
+            </div>
+          ) : !merch?.length ? (
+            <p className="text-neutral-500 italic">No merch available right now.</p>
+          ) : renderGrid(merch, 'merch')}
+        </div>
+      </section>
+
+      <section id="prints" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
+        <div className="container mx-auto px-6 md:px-12">
+          <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Photography Prints</h2>
+          {isLoadingPrints ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse"></div>)}
+            </div>
+          ) : !prints?.length ? (
+            <p className="text-neutral-500 italic">No prints available right now.</p>
+          ) : renderGrid(prints, 'print')}
+        </div>
+      </section>
+    </>
+  );
+};
+
+// ==========================================
+// PLUGINS
+// ==========================================
+const Plugins = () => {
+  const { data: plugins, isLoading } = useListPlugins();
+
+  return (
+    <section id="plugins" className="py-24 md:py-32 border-t border-white/5">
+      <div className="container mx-auto px-6 md:px-12 max-w-5xl">
+        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Audio Plugins</h2>
+        
+        {isLoading ? (
+          <div className="space-y-6">
+            {[1, 2].map(i => (
+              <div key={i} className="h-64 bg-white/5 rounded-2xl animate-pulse"></div>
+            ))}
+          </div>
+        ) : !plugins?.length ? (
+          <p className="text-neutral-500 italic">No plugins available right now.</p>
+        ) : (
+          <div className="grid grid-cols-1 gap-8">
+            {plugins.map(plugin => (
+              <div key={plugin.id} className="flex flex-col md:flex-row gap-8 p-8 rounded-3xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-colors">
+                <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden border border-white/5">
+                  {plugin.imageUrl ? (
+                    <img src={plugin.imageUrl} alt={plugin.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <ImagePlaceholder />
+                  )}
+                </div>
+                <div className="w-full md:w-2/3 flex flex-col justify-center">
+                  <div className="flex items-start justify-between mb-4">
+                    <h3 className="text-3xl font-bold font-serif italic">{plugin.name}</h3>
+                    {plugin.price !== null && plugin.price !== undefined && (
+                      <span className="text-xl font-medium text-primary/80">${plugin.price}</span>
+                    )}
+                  </div>
+                  {plugin.description && (
+                    <p className="text-neutral-400 mb-8 leading-relaxed max-w-2xl">{plugin.description}</p>
+                  )}
+                  <div className="flex flex-wrap gap-4 mt-auto">
+                    {plugin.buyUrl && (
+                      <a 
+                        href={plugin.buyUrl} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="px-8 py-3 bg-white text-black font-semibold rounded-full hover:bg-neutral-200 transition-colors"
+                      >
+                        Buy Now
+                      </a>
+                    )}
+                    {plugin.demoUrl && (
+                      <a 
+                        href={plugin.demoUrl} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="px-8 py-3 border border-white/20 rounded-full font-medium hover:bg-white/10 transition-colors"
+                      >
+                        Download Demo
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+// ==========================================
+// FOOTER
+// ==========================================
+const Footer = () => {
+  return (
+    <footer className="py-24 border-t border-white/10 bg-black text-center flex flex-col items-center">
+      <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
+        <h2 className="text-3xl font-serif italic font-black rainbow-text mb-8">Sammy Tweedy</h2>
+        
+        <div className="flex gap-6 mb-12">
+          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+            <Instagram size={20} />
+          </a>
+          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+            <Twitter size={20} />
+          </a>
+          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+            <FaSpotify size={20} />
+          </a>
+          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+            <FaBandcamp size={20} />
+          </a>
+          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+            <FaSoundcloud size={20} />
+          </a>
+          <a href="#" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
+            <FaYoutube size={20} />
+          </a>
+        </div>
+        
+        <p className="text-sm text-neutral-600">
+          © {new Date().getFullYear()} Sammy Tweedy. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
+};
+
+// ==========================================
+// MAIN PAGE
+// ==========================================
+export default function Home() {
+  // Ensure dark mode is active
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
+      <Navbar />
+      <main>
+        <Hero />
+        <TourDates />
+        <Releases />
+        <MerchAndPrints />
+        <Plugins />
+      </main>
+      <Footer />
+    </div>
+  );
+}

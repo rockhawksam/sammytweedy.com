@@ -3,20 +3,31 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API specification for Sammy Tweedy personal site
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: tour
+    description: Tour dates
+  - name: releases
+    description: Music releases
+  - name: merch
+    description: Merchandise
+  - name: prints
+    description: Photography prints
+  - name: plugins
+    description: Audio plugins
+  - name: featured
+    description: Featured/highlighted content
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +35,370 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /tour-dates:
+    get:
+      operationId: listTourDates
+      tags: [tour]
+      summary: List upcoming tour dates
+      responses:
+        "200":
+          description: List of tour dates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TourDate"
+    post:
+      operationId: createTourDate
+      tags: [tour]
+      summary: Create a tour date
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTourDateBody"
+      responses:
+        "201":
+          description: Created tour date
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TourDate"
+
+  /tour-dates/{id}:
+    put:
+      operationId: updateTourDate
+      tags: [tour]
+      summary: Update a tour date
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTourDateBody"
+      responses:
+        "200":
+          description: Updated tour date
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TourDate"
+    delete:
+      operationId: deleteTourDate
+      tags: [tour]
+      summary: Delete a tour date
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /releases:
+    get:
+      operationId: listReleases
+      tags: [releases]
+      summary: List all releases
+      responses:
+        "200":
+          description: List of releases
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Release"
+    post:
+      operationId: createRelease
+      tags: [releases]
+      summary: Create a release
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateReleaseBody"
+      responses:
+        "201":
+          description: Created release
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Release"
+
+  /releases/{id}:
+    put:
+      operationId: updateRelease
+      tags: [releases]
+      summary: Update a release
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateReleaseBody"
+      responses:
+        "200":
+          description: Updated release
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Release"
+    delete:
+      operationId: deleteRelease
+      tags: [releases]
+      summary: Delete a release
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /merch:
+    get:
+      operationId: listMerch
+      tags: [merch]
+      summary: List all merch items
+      responses:
+        "200":
+          description: List of merch items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MerchItem"
+    post:
+      operationId: createMerchItem
+      tags: [merch]
+      summary: Create a merch item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMerchItemBody"
+      responses:
+        "201":
+          description: Created merch item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MerchItem"
+
+  /merch/{id}:
+    put:
+      operationId: updateMerchItem
+      tags: [merch]
+      summary: Update a merch item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMerchItemBody"
+      responses:
+        "200":
+          description: Updated merch item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MerchItem"
+    delete:
+      operationId: deleteMerchItem
+      tags: [merch]
+      summary: Delete a merch item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /prints:
+    get:
+      operationId: listPrints
+      tags: [prints]
+      summary: List all photography prints
+      responses:
+        "200":
+          description: List of prints
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Print"
+    post:
+      operationId: createPrint
+      tags: [prints]
+      summary: Create a print
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePrintBody"
+      responses:
+        "201":
+          description: Created print
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Print"
+
+  /prints/{id}:
+    put:
+      operationId: updatePrint
+      tags: [prints]
+      summary: Update a print
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePrintBody"
+      responses:
+        "200":
+          description: Updated print
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Print"
+    delete:
+      operationId: deletePrint
+      tags: [prints]
+      summary: Delete a print
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /plugins:
+    get:
+      operationId: listPlugins
+      tags: [plugins]
+      summary: List all audio plugins
+      responses:
+        "200":
+          description: List of plugins
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Plugin"
+    post:
+      operationId: createPlugin
+      tags: [plugins]
+      summary: Create a plugin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePluginBody"
+      responses:
+        "201":
+          description: Created plugin
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Plugin"
+
+  /plugins/{id}:
+    put:
+      operationId: updatePlugin
+      tags: [plugins]
+      summary: Update a plugin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePluginBody"
+      responses:
+        "200":
+          description: Updated plugin
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Plugin"
+    delete:
+      operationId: deletePlugin
+      tags: [plugins]
+      summary: Delete a plugin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /featured:
+    get:
+      operationId: getFeatured
+      tags: [featured]
+      summary: Get featured/highlighted content for the homepage
+      responses:
+        "200":
+          description: Featured content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeaturedContent"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +409,312 @@ components:
       required:
         - status
 
+    TourDate:
+      type: object
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+          description: ISO date string
+        venue:
+          type: string
+        city:
+          type: string
+        ticketUrl:
+          type: string
+          nullable: true
+        isSoldOut:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - date
+        - venue
+        - city
+        - isSoldOut
+        - createdAt
+
+    CreateTourDateBody:
+      type: object
+      properties:
+        date:
+          type: string
+        venue:
+          type: string
+        city:
+          type: string
+        ticketUrl:
+          type: string
+          nullable: true
+        isSoldOut:
+          type: boolean
+      required:
+        - date
+        - venue
+        - city
+        - isSoldOut
+
+    Release:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
+          description: album, single, ep, video
+        releaseDate:
+          type: string
+        description:
+          type: string
+          nullable: true
+        coverImageUrl:
+          type: string
+          nullable: true
+        spotifyUrl:
+          type: string
+          nullable: true
+        appleMusicUrl:
+          type: string
+          nullable: true
+        bandcampUrl:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - type
+        - releaseDate
+        - createdAt
+
+    CreateReleaseBody:
+      type: object
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+        releaseDate:
+          type: string
+        description:
+          type: string
+          nullable: true
+        coverImageUrl:
+          type: string
+          nullable: true
+        spotifyUrl:
+          type: string
+          nullable: true
+        appleMusicUrl:
+          type: string
+          nullable: true
+        bandcampUrl:
+          type: string
+          nullable: true
+      required:
+        - title
+        - type
+        - releaseDate
+
+    MerchItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        price:
+          type: number
+        imageUrl:
+          type: string
+          nullable: true
+        buyUrl:
+          type: string
+          nullable: true
+        isAvailable:
+          type: boolean
+        category:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - price
+        - isAvailable
+        - createdAt
+
+    CreateMerchItemBody:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        price:
+          type: number
+        imageUrl:
+          type: string
+          nullable: true
+        buyUrl:
+          type: string
+          nullable: true
+        isAvailable:
+          type: boolean
+        category:
+          type: string
+          nullable: true
+      required:
+        - name
+        - price
+        - isAvailable
+
+    Print:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        price:
+          type: number
+        imageUrl:
+          type: string
+          nullable: true
+        buyUrl:
+          type: string
+          nullable: true
+        isAvailable:
+          type: boolean
+        sizeOptions:
+          type: string
+          nullable: true
+          description: JSON string of available sizes
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - price
+        - isAvailable
+        - createdAt
+
+    CreatePrintBody:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        price:
+          type: number
+        imageUrl:
+          type: string
+          nullable: true
+        buyUrl:
+          type: string
+          nullable: true
+        isAvailable:
+          type: boolean
+        sizeOptions:
+          type: string
+          nullable: true
+      required:
+        - name
+        - price
+        - isAvailable
+
+    Plugin:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        price:
+          type: number
+          nullable: true
+        demoUrl:
+          type: string
+          nullable: true
+        buyUrl:
+          type: string
+          nullable: true
+        imageUrl:
+          type: string
+          nullable: true
+        isAvailable:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - isAvailable
+        - createdAt
+
+    CreatePluginBody:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        price:
+          type: number
+          nullable: true
+        demoUrl:
+          type: string
+          nullable: true
+        buyUrl:
+          type: string
+          nullable: true
+        imageUrl:
+          type: string
+          nullable: true
+        isAvailable:
+          type: boolean
+      required:
+        - name
+        - isAvailable
+
+    FeaturedContent:
+      type: object
+      properties:
+        latestRelease:
+          $ref: "#/components/schemas/Release"
+          nullable: true
+        upcomingShows:
+          type: array
+          items:
+            $ref: "#/components/schemas/TourDate"
+        featuredMerch:
+          type: array
+          items:
+            $ref: "#/components/schemas/MerchItem"
+        featuredPrints:
+          type: array
+          items:
+            $ref: "#/components/schemas/Print"
+      required:
+        - upcomingShows
+        - featuredMerch
+        - featuredPrints

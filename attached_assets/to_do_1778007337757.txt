@@ -1,0 +1,174 @@
+**Next steps:**
+- [x] see if API gives access to higher res files (seems not to)
+- [x] create test resampled photos
+- [x] test more filters with photo 1
+- [x] if any are good try em with the other photos
+- [ ] order Bay Photo test prints
+	- [ ] 2 sets—mark originals
+	- [ ] set up api
+	- [ ] 4” or 5” base instead of 8”? both?
+
+1. Charge the card
+2. If the charge is successful, process the image
+3. If the image processing is successful, order the print
+
+Show order info page to user after step 1 successfully completes
+
+CHARGE: processPayment (Stripe)
+- [x] Checkout callback posts token (parameter) to endpoint
+- [x] Endpoint passes token (parameter) into Lambda
+- [x] Lambda uses token (parameter) to create the Stripe charge
+- [ ] Incorporate Stripe product/sku/orders…
+
+PROCESS: processImage
+- [ ] Get full-size Instagram URL…
+- [x] Find quotient by comparing dimensions then dividing big/small
+- [x] Compare quotient to quotients of the print sizes
+- [x] Resize/resample to correct res for correct print size
+- [ ] sRGB
+- [ ] Return URL of resized photo in S3 bucket
+- [ ] Flush S3 bucket regularly (monthly? upon successful print? or not at all?)
+
+PRINT: orderPrint (Bay Photo)
+- [ ] Receive: photo URL, customer object, aspect ratio (or re-calculate it)
+- [ ] Pick print service codes from array based on aspect ratio
+- [ ] POST order…
+- [ ] Receive “received” (and “shipped”) notifications from Bay Photo
+- [ ] After Bay Photo is successful, show a confirmation, send receipt, etc.
+
+***
+
+
+- [ ] Completely rebuild so that photo grabbing happens on a Node.js server? Take all JS out of the client?
+- [ ] RESALE CERTIFICATES for CA/MO sales tax
+- [ ] Combine Lambda funcs?  
+- [ ] Error handling!!!
+- [ ] Optimize GM performance with that Medium article
+- [ ] Different font for non-H’s (monospace?)
+- [ ] Even out top/bottom margin of H1
+- [ ] Node dynamic URL routes?
+- [ ] Receipt emails…
+- [ ] Use filter:Hue-rotate instead of background-position animation?
+- [ ] Decide on Bay Photo color correction
+- [x] Bay Photo shipping/handling prices
+- [x] Choose the resampling algorithm from ImageMagick
+- [ ] Offer 4" small prints in addition to 8"?
+- [ ] Optimize the fuck out of the functions, particularly processImage which is chained together and probably uses too many variables
+- [ ] Make all 3 steps into one Lambda with lots of error handling? - nah, probably better in separate lambdas
+- [ ] Make shipping not free?? Give platform users option?
+- [ ] condense into 1 file n’ optimize
+- [ ] make aspect ratios foolproof (Instagram login…)
+- [ ] make landscape photos bigger?
+- [ ] make single photo page rainbow animation seamless
+- [ ] add link to h1
+- [ ] handle error cases:
+	- [ ] no js
+	- [ ] old or non-webkit browsers
+	- [ ] no instagram response
+	- [ ] no content
+- [ ] check instagram terms
+- [ ] set up server so no file extensions show
+- [ ] “want a site like this?”
+- [ ] protect against charge price tampering
+- [ ] ensure API Gateway/Lambda security (KMS, etc.)
+- [ ] single photo page, put id in title
+- [ ] rebuild whole back end for production
+- [ ] integrate FB/Twitter meta tags
+- [ ] Build real cart/checkout for public version
+- [ ] Responsive/mobile
+- [ ] Alternate style (for mobile?): photo takes up 90% on background color of detected complementary color for each one. 
+- [ ] Prints with color-dynamic borders/backgrounds?
+
+***
+
+Pure client-side (1 html file in S3 & 1 Lambda thing) hard-coded for Sammy with a cool TLD (sammytweedy.photos, etc.).
+
+Services:
+- AWS (S3 and Lambda)
+- Instagram
+- Stripe
+- Bay Photo
+
+***
+
+### Printing APIs:
+**Pwinty**
+**Gooten**
+Canvaspop
+Kitely
+Printchomp
+**Prodigi**
+Scalable Press
+Printful
+
+ASPECT RATIOS:
+3:2 :: 12x8
+5:4 :: 10x8
+1:1 :: 8x8
+
+Costco: $1.79
+Gloss prints
+
+http://developers.instagram.com/post/128288227716/api-migration-for-landscape-and-portrait-formats
+https://github.com/TaylorBriggs/stripe-lambda
+http://cargocollective.com/sirius
+Shippo
+
+***
+
+## Future possibilities:
+A platform with Stripe Connect and full stack printing and shipping
+
+1. Connect your Instagram
+2. Set your photo price
+3. Done
+
+Example:
+$2.75 to Bay Photo
+$1.00 to us
+All the rest to you
+
+## Account options:
+- Store title
+- Store description
+- Photo pricing
+- Payment email
+- Custom domain
+- Store theme (a couple different color schemes and title CSS styles)
+	- Sort by Date or Likes?
+	- 3-column or 1-column?
+- Unlink from Instagram (Delete Store)
+
+## Notes
+- Cashtags?
+- To avoid excessive API requests: cache lists with references to IG CDN (never store media), use subscriptions to update cache.
+- Is there demand? for buyers and photographers? comparison to normal print store?
+- Is there any way to send payment and maintain login-less front-only interface (apptitle.com/USER)? seems like not.
+- It might be better if it were a full-width High-Res theme-esque stream rather than a grid. Give people a chance to really see each photo on its own (photo left side, info and buy button right side).
+- Low-brow product page. Completely transparent about cost. Maybe use first-person and phone number. Invite-only?
+- Standardized shipping and return policies. 
+- Store account settings in key-value/document database. 
+- Society 6
+- Pricing: 5%
+- Sizing example 
+- Better sell it on this upscaling/resampling algorithm shit
+- Give users pricing guidelines similar to Bandcamp
+- Offer free .photos domain as promotion (over X amount of followers?!?!)
+
+People to share with:
+- Noah Kalina
+- Justin O. 
+- Olivia B.
+- Petra C. 
+- NY Nico
+- Autumn
+- Nolis
+- Josh Mellin
+- Lenny Gilmore
+- Grimes (original art insta)
+
+Name/brand: 
+- Sammy's Prints
+- Brand as a printer, not a platform??? (Be honest about Bay Photo though)
+
+Daniel Arnold: “I get a funny range of advice requests. I get a lot. Mostly I get people who read an article about me selling my prints on Instagram. They want to know how they can make money. I have no answer for that. I’ve stopped even replying because I don’t know. That’s a total misunderstanding of anything that I’ve done.”

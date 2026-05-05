@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Sammy Tweedy"
+version = "1.0.0"
+id = "artifacts/sammy-tweedy"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21292
+
+[services.development]
+run = "pnpm --filter @workspace/sammy-tweedy run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sammy-tweedy", "run", "build" ]
+publicDir = "artifacts/sammy-tweedy/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21292"
+BASE_PATH = "/"

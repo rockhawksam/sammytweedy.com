@@ -6,6 +6,7 @@ import merchRouter from "./merch";
 import printsRouter from "./prints";
 import pluginsRouter from "./plugins";
 import featuredRouter from "./featured";
+import shopifyRouter from "./shopify";
 
 const router: IRouter = Router();
 
@@ -16,5 +17,6 @@ router.use(merchRouter);
 router.use(printsRouter);
 router.use(pluginsRouter);
 router.use(featuredRouter);
+router.use(shopifyRouter);
 
 export default router;

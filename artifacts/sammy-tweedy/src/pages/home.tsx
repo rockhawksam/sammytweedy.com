@@ -4,12 +4,14 @@ import {
   useListTourDates,
   useListReleases,
   useListMerch,
-  useListPrints,
   useListPlugins,
 } from "@workspace/api-client-react";
 import { format } from "date-fns";
-import { ArrowRight, Instagram, Music, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, Instagram, Music, ArrowUpRight, Menu, X, ShoppingBag } from "lucide-react";
 import { FaSpotify, FaBandcamp, FaSoundcloud, FaYoutube } from "react-icons/fa";
+import { CartProvider, useCart } from "../lib/cartContext";
+import { CartDrawer } from "../components/CartDrawer";
+import { ShopifyPrints } from "../components/ShopifyPrints";
 
 // ==========================================
 // PLACEHOLDER COMPONENTS
@@ -34,6 +36,7 @@ const NAV_LINKS = [
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { itemCount, openCart } = useCart();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -61,14 +64,30 @@ const Navbar = () => {
           ))}
         </nav>
 
-        {/* Mobile hamburger */}
-        <button
-          className="md:hidden p-2 text-white/80 hover:text-white transition-colors"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex items-center gap-2">
+          {/* Cart button */}
+          <button
+            onClick={openCart}
+            className="relative p-2 text-white/80 hover:text-white transition-colors"
+            aria-label="Open cart"
+          >
+            <ShoppingBag size={20} />
+            {itemCount > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-white text-black text-[10px] font-bold rounded-full flex items-center justify-center">
+                {itemCount}
+              </span>
+            )}
+          </button>
+
+          {/* Mobile hamburger */}
+          <button
+            className="md:hidden p-2 text-white/80 hover:text-white transition-colors"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile dropdown */}
@@ -261,76 +280,54 @@ const Releases = () => {
 };
 
 // ==========================================
-// MERCH & PRINTS
+// MERCH
 // ==========================================
-const MerchAndPrints = () => {
-  const { data: merch, isLoading: isLoadingMerch } = useListMerch();
-  const { data: prints, isLoading: isLoadingPrints } = useListPrints();
-
-  const renderGrid = (items: any[], type: 'merch' | 'print') => (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-      {items.map(item => (
-        <a 
-          key={item.id} 
-          href={item.buyUrl || '#'} 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="group block"
-        >
-          <div className="aspect-[4/5] rounded-2xl overflow-hidden mb-6 border border-white/5 bg-white/[0.02]">
-            {item.imageUrl ? (
-              <img 
-                src={item.imageUrl} 
-                alt={item.name} 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            ) : (
-              <ImagePlaceholder />
-            )}
-          </div>
-          <div className="flex justify-between items-start">
-            <div>
-              <h3 className="text-xl font-bold font-serif mb-1">{item.name}</h3>
-              {item.category && <p className="text-sm text-neutral-500 mb-2">{item.category}</p>}
-              <p className="text-lg text-primary/80">${item.price}</p>
-            </div>
-            <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
-              <ArrowUpRight size={18} />
-            </div>
-          </div>
-        </a>
-      ))}
-    </div>
-  );
+const Merch = () => {
+  const { data: merch, isLoading } = useListMerch();
 
   return (
-    <>
-      <section id="merch" className="py-24 md:py-32 border-t border-white/5">
-        <div className="container mx-auto px-6 md:px-12">
-          <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Merch</h2>
-          {isLoadingMerch ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse"></div>)}
-            </div>
-          ) : !merch?.length ? (
-            <p className="text-neutral-500 italic">No merch available right now.</p>
-          ) : renderGrid(merch, 'merch')}
-        </div>
-      </section>
-
-      <section id="prints" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
-        <div className="container mx-auto px-6 md:px-12">
-          <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Prints</h2>
-          {isLoadingPrints ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse"></div>)}
-            </div>
-          ) : !prints?.length ? (
-            <p className="text-neutral-500 italic">No prints available right now.</p>
-          ) : renderGrid(prints, 'print')}
-        </div>
-      </section>
-    </>
+    <section id="merch" className="py-24 md:py-32 border-t border-white/5">
+      <div className="container mx-auto px-6 md:px-12">
+        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Merch</h2>
+        {isLoading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse" />)}
+          </div>
+        ) : !merch?.length ? (
+          <p className="text-neutral-500 italic">No merch available right now.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {merch.map(item => (
+              <a
+                key={item.id}
+                href={item.buyUrl || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block"
+              >
+                <div className="aspect-[4/5] rounded-2xl overflow-hidden mb-6 border border-white/5 bg-white/[0.02]">
+                  {item.imageUrl ? (
+                    <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  ) : (
+                    <ImagePlaceholder />
+                  )}
+                </div>
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h3 className="text-xl font-bold font-serif mb-1">{item.name}</h3>
+                    {item.category && <p className="text-sm text-neutral-500 mb-2">{item.category}</p>}
+                    <p className="text-lg text-primary/80">${item.price}</p>
+                  </div>
+                  <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
+                    <ArrowUpRight size={18} />
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 
@@ -444,8 +441,7 @@ const Footer = () => {
 // ==========================================
 // MAIN PAGE
 // ==========================================
-export default function Home() {
-  // Ensure dark mode is active
+function HomeInner() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
   }, []);
@@ -453,14 +449,24 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
       <Navbar />
+      <CartDrawer />
       <main>
         <Hero />
         <TourDates />
         <Releases />
-        <MerchAndPrints />
+        <Merch />
+        <ShopifyPrints />
         <Plugins />
       </main>
       <Footer />
     </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <CartProvider>
+      <HomeInner />
+    </CartProvider>
   );
 }

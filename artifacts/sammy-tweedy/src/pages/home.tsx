@@ -450,11 +450,12 @@ const Plugins = () => {
 // ==========================================
 // FOOTER
 // ==========================================
-const Footer = () => {
+const Footer = ({ titleRef }: { titleRef: React.RefObject<HTMLAnchorElement | null> }) => {
   return (
     <footer className="py-24 border-t border-white/10 bg-black text-center flex flex-col items-center">
       <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
         <a
+          ref={titleRef}
           href="#home"
           className="text-3xl font-serif italic font-black rainbow-text-reverse mb-8 hover:opacity-80 transition-opacity"
           style={{ filter: "drop-shadow(0 0 28px rgba(255,255,255,0.75)) drop-shadow(0 0 10px rgba(255,255,255,0.65)) drop-shadow(0 0 4px rgba(255,255,255,0.9))" }}
@@ -491,26 +492,32 @@ const Footer = () => {
 // ==========================================
 function HomeInner() {
   const heroTitleRef = useRef<HTMLHeadingElement>(null);
+  const footerTitleRef = useRef<HTMLAnchorElement>(null);
   const [heroVisible, setHeroVisible] = useState(true);
+  const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
   }, []);
 
   useEffect(() => {
-    const el = heroTitleRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setHeroVisible(entry.isIntersecting),
-      { threshold: 0 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const observe = (el: Element | null, setter: (v: boolean) => void) => {
+      if (!el) return () => {};
+      const obs = new IntersectionObserver(
+        ([entry]) => setter(entry.isIntersecting),
+        { threshold: 0 }
+      );
+      obs.observe(el);
+      return () => obs.disconnect();
+    };
+    const cleanHero = observe(heroTitleRef.current, setHeroVisible);
+    const cleanFooter = observe(footerTitleRef.current, setFooterVisible);
+    return () => { cleanHero(); cleanFooter(); };
   }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
-      <Navbar showLogo={!heroVisible} />
+      <Navbar showLogo={!heroVisible && !footerVisible} />
       <CartDrawer />
       <main>
         <Hero titleRef={heroTitleRef} />
@@ -519,7 +526,7 @@ function HomeInner() {
         <Merch />
         <ShopifyPrints />
       </main>
-      <Footer />
+      <Footer titleRef={footerTitleRef} />
     </div>
   );
 }

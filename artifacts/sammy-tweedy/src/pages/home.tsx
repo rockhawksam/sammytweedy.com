@@ -138,8 +138,9 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
         </p>
         
         <form 
-          action="https://spencertweedy.us7.list-manage.com/subscribe/post?u=be58663a738e69f01b03e256c&id=f5bc5c3c4e" 
+          action="https://f2d3b504.sibforms.com/serve/MUIFAHtmNhubi9bRRgW_b5Q56O4c_1SafV6i8TyUAvjINS6Uplk_Y8JZYy-9EjID11ygHCCJWmCq3tauofcpgALbZetVmRNpq-0Q3l7vx_jAB26w-KlXdYJbdVICRMx32yZL-oj5-EpQvdAPO4nuHr6xi8EM64sBgtrZxWlWW2qVyHUG74uq2p2Iv6bJEZtV793iuLkXHtR4AvPXaA==" 
           method="post" 
+          data-type="subscription"
           target="_blank"
           className="w-full max-w-md flex flex-col sm:flex-row gap-3"
         >
@@ -156,6 +157,8 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
           >
             Subscribe <ArrowRight size={18} />
           </button>
+          <input type="text" name="email_address_check" value="" className="hidden" readOnly />
+          <input type="hidden" name="locale" value="en" />
         </form>
       </div>
     </section>

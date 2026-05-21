@@ -155,25 +155,17 @@
   animation: rainbow 20s infinite linear;
 }
 
-/* One continuous rainbow flowing across the whole nav row */
-.rainbow-nav {
+/* Each nav link gets its own gradient slice via animation-delay offset */
+.rainbow-nav-link {
   background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet, indigo, blue, green, yellow, orange, red);
   background-size: 200% auto;
-  -webkit-background-clip: text;
   background-clip: text;
+  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent;
   animation: rainbow 20s infinite linear;
+  transition: opacity 0.15s;
 }
 
-.rainbow-nav a {
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  transition: opacity 0.2s;
-}
-
-.rainbow-nav a:hover {
-  opacity: 0.65;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+.rainbow-nav-link:hover {
+  opacity: 0.55;
 }

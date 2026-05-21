@@ -455,8 +455,8 @@ const Footer = () => {
     <footer className="py-24 border-t border-white/10 bg-black text-center flex flex-col items-center">
       <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
         <h2
-          className="text-3xl font-serif italic font-black rainbow-text mb-8"
-          style={{ filter: "drop-shadow(0 0 40px rgba(255,255,255,0.95)) drop-shadow(0 0 16px rgba(255,255,255,0.85)) drop-shadow(0 0 6px rgba(255,255,255,1))" }}
+          className="text-3xl font-serif italic font-black rainbow-text-reverse mb-8"
+          style={{ filter: "drop-shadow(0 0 28px rgba(255,255,255,0.75)) drop-shadow(0 0 10px rgba(255,255,255,0.65)) drop-shadow(0 0 4px rgba(255,255,255,0.9))" }}
         >Sammy Tweedy</h2>
         
         <div className="flex gap-6 mb-12">

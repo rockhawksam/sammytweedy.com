@@ -30,7 +30,6 @@ const NAV_LINKS = [
   { href: "#releases", label: "Music" },
   { href: "#merch", label: "Merch" },
   { href: "#prints", label: "Prints" },
-  { href: "#plugins", label: "Music Toys" },
 ];
 
 const Navbar = () => {
@@ -126,7 +125,7 @@ const Hero = () => {
         </h1>
         
         <p className="text-xl md:text-2xl text-neutral-400 mb-12 max-w-2xl font-light leading-relaxed">
-          Musician and artist. <br className="hidden md:block"/> Get updates.
+          Get updates.
         </p>
         
         <form 
@@ -456,7 +455,6 @@ function HomeInner() {
         <Releases />
         <Merch />
         <ShopifyPrints />
-        <Plugins />
       </main>
       <Footer />
     </div>

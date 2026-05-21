@@ -26,8 +26,8 @@ const ImagePlaceholder = () => (
 // NAVIGATION
 // ==========================================
 const NAV_LINKS = [
-  { href: "#tour", label: "Shows" },
   { href: "#releases", label: "Music" },
+  { href: "#tour", label: "Shows" },
   { href: "#merch", label: "Merch" },
   { href: "#prints", label: "Prints" },
 ];

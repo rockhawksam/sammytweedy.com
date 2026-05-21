@@ -162,7 +162,7 @@ const TourDates = () => {
   return (
     <section id="tour" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12 text-left">Upcoming Shows</h2>
+        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12 text-center">Upcoming Shows</h2>
         
         {isLoading ? (
           <div className="space-y-4">
@@ -173,19 +173,16 @@ const TourDates = () => {
         ) : !tourDates?.length ? (
           <p className="text-neutral-500 italic">No upcoming tour dates at the moment.</p>
         ) : (
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 max-w-2xl mx-auto w-full">
             {tourDates.map(date => (
-              <div key={date.id} className="group relative flex flex-col md:flex-row md:items-center justify-between p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-all">
-                <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-12 mb-6 md:mb-0">
-                  <div className="text-xl md:text-2xl font-serif italic text-primary/80 w-32">
-                    {format(new Date(date.date), "MMM d, yyyy")}
-                  </div>
-                  <div>
-                    <div className="text-lg font-bold">{date.venue}</div>
-                    <div className="text-neutral-400">{date.city}</div>
-                  </div>
+              <div key={date.id} className="group relative flex flex-col items-center text-center p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-all gap-3">
+                <div className="text-base font-serif italic text-primary/80">
+                  {format(new Date(date.date), "MMM d, yyyy")}
                 </div>
-                
+                <div>
+                  <div className="text-lg font-bold">{date.venue}</div>
+                  <div className="text-neutral-400">{date.city}</div>
+                </div>
                 <div>
                   {date.isSoldOut ? (
                     <span className="inline-block px-4 py-2 bg-white/10 text-neutral-400 rounded-full text-sm font-medium">Sold Out</span>
@@ -242,10 +239,10 @@ const Releases = () => {
   return (
     <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Music</h2>
+        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12 text-center">Music</h2>
 
         {/* Platform banners */}
-        <div className="flex flex-col gap-3 mb-16 max-w-3xl">
+        <div className="flex flex-col gap-3 mb-16 max-w-2xl mx-auto">
           {MUSIC_PLATFORMS.map(({ label, href, icon: Icon, color, sub }) => (
             <a
               key={label}
@@ -333,7 +330,7 @@ const Merch = () => {
   return (
     <section id="merch" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Merch</h2>
+        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12 text-center">Merch</h2>
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse" />)}
@@ -357,14 +354,12 @@ const Merch = () => {
                     <ImagePlaceholder />
                   )}
                 </div>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h3 className="text-xl font-bold font-serif mb-1">{item.name}</h3>
-                    {item.category && <p className="text-sm text-neutral-500 mb-2">{item.category}</p>}
-                    <p className="text-lg text-primary/80">${item.price}</p>
-                  </div>
-                  <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
-                    <ArrowUpRight size={18} />
+                <div className="flex flex-col items-center text-center gap-1">
+                  <h3 className="text-xl font-bold font-serif mb-1">{item.name}</h3>
+                  {item.category && <p className="text-sm text-neutral-500">{item.category}</p>}
+                  <p className="text-lg text-primary/80">${item.price}</p>
+                  <div className="mt-2 w-9 h-9 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
+                    <ArrowUpRight size={16} />
                   </div>
                 </div>
               </a>

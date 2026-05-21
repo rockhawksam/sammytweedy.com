@@ -8,7 +8,7 @@ import {
 } from "@workspace/api-client-react";
 import { format } from "date-fns";
 import { ArrowRight, Instagram, Music, ArrowUpRight, Menu, X, ShoppingBag } from "lucide-react";
-import { FaSpotify, FaBandcamp, FaSoundcloud, FaYoutube } from "react-icons/fa";
+import { FaSpotify, FaBandcamp, FaSoundcloud, FaYoutube, FaApple } from "react-icons/fa";
 import { CartProvider, useCart } from "../lib/cartContext";
 import { CartDrawer } from "../components/CartDrawer";
 import { ShopifyPrints } from "../components/ShopifyPrints";
@@ -162,7 +162,7 @@ const TourDates = () => {
   return (
     <section id="tour" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Upcoming Shows</h2>
+        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12 text-left">Upcoming Shows</h2>
         
         {isLoading ? (
           <div className="space-y-4">
@@ -217,16 +217,22 @@ const MUSIC_PLATFORMS = [
     label: "Spotify",
     href: "https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P",
     icon: FaSpotify,
+    color: "#1DB954",
+    sub: "Stream on Spotify",
   },
   {
     label: "Apple Music",
     href: "https://music.apple.com/us/artist/sammy-tweedy/1523719927",
-    icon: Music,
+    icon: FaApple,
+    color: "#fc3c44",
+    sub: "Listen on Apple Music",
   },
   {
     label: "Bandcamp",
     href: "https://sammytweedy.bandcamp.com/",
     icon: FaBandcamp,
+    color: "#1da0c3",
+    sub: "Buy & stream on Bandcamp",
   },
 ];
 
@@ -236,22 +242,30 @@ const Releases = () => {
   return (
     <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="flex items-end justify-between mb-12">
-          <h2 className="text-4xl md:text-5xl font-serif italic font-bold">Music</h2>
-        </div>
+        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Music</h2>
 
-        {/* Platform links */}
-        <div className="flex flex-wrap gap-4 mb-16">
-          {MUSIC_PLATFORMS.map(({ label, href, icon: Icon }) => (
+        {/* Platform banners */}
+        <div className="flex flex-col gap-3 mb-16 max-w-3xl">
+          {MUSIC_PLATFORMS.map(({ label, href, icon: Icon, color, sub }) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 px-6 py-3 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white hover:text-black hover:border-white transition-all text-sm font-medium"
+              className="group flex items-center justify-between px-7 py-5 rounded-2xl border border-white/8 bg-white/[0.025] hover:bg-white/[0.055] transition-all duration-200"
+              style={{ borderLeftColor: color, borderLeftWidth: "3px" }}
             >
-              <Icon size={17} />
-              {label}
+              <div className="flex items-center gap-5">
+                <Icon size={28} style={{ color }} />
+                <div>
+                  <div className="text-xl font-bold tracking-tight leading-none mb-1">{label}</div>
+                  <div className="text-xs text-neutral-500 font-medium">{sub}</div>
+                </div>
+              </div>
+              <ArrowUpRight
+                size={20}
+                className="text-neutral-600 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
+              />
             </a>
           ))}
         </div>
@@ -262,9 +276,7 @@ const Releases = () => {
               <div key={i} className="aspect-square bg-white/5 rounded-2xl animate-pulse"></div>
             ))}
           </div>
-        ) : !releases?.length ? (
-          <p className="text-neutral-500 italic">No releases found.</p>
-        ) : (
+        ) : !releases?.length ? null : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {releases.map(release => (
               <div key={release.id} className="group cursor-pointer">
@@ -485,8 +497,8 @@ function HomeInner() {
       <CartDrawer />
       <main>
         <Hero />
-        <TourDates />
         <Releases />
+        <TourDates />
         <Merch />
         <ShopifyPrints />
       </main>

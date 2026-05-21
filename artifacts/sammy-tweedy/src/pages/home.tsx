@@ -179,7 +179,7 @@ const TourDates = () => {
   return (
     <section id="tour" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12 text-center">Upcoming Shows</h2>
+        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Upcoming Shows</h2>
         
         {isLoading ? (
           <div className="space-y-4">
@@ -191,7 +191,7 @@ const TourDates = () => {
           <div className="flex flex-col gap-4 max-w-2xl mx-auto w-full">
             {tourDates.map(date => (
               <div key={date.id} className="group relative flex flex-col items-center text-center p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-all gap-3">
-                <div className="text-base font-serif italic text-primary/80">
+                <div className="text-base font-serif text-primary/80">
                   {format(new Date(date.date), "MMM d, yyyy")}
                 </div>
                 <div>
@@ -254,7 +254,7 @@ const Releases = () => {
   return (
     <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12 text-center">Music</h2>
+        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Music</h2>
 
         {/* Platform banners */}
         <div className="flex flex-col gap-3 mb-16 max-w-2xl mx-auto">
@@ -324,7 +324,7 @@ const Releases = () => {
                   <span className="text-xs uppercase tracking-widest text-primary/60 font-bold">{release.type}</span>
                   <span className="text-xs text-neutral-500">{format(new Date(release.releaseDate), "yyyy")}</span>
                 </div>
-                <h3 className="text-xl font-bold font-serif italic mb-1">{release.title}</h3>
+                <h3 className="text-xl font-bold font-serif mb-1">{release.title}</h3>
                 {release.description && <p className="text-sm text-neutral-400 line-clamp-2">{release.description}</p>}
               </div>
             ))}
@@ -344,7 +344,7 @@ const Merch = () => {
   return (
     <section id="merch" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12 text-center">Merch</h2>
+        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Merch</h2>
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse" />)}
@@ -392,7 +392,7 @@ const Plugins = () => {
   return (
     <section id="plugins" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12">Music Toys</h2>
+        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12">Music Toys</h2>
         
         {isLoading ? (
           <div className="space-y-6">
@@ -415,7 +415,7 @@ const Plugins = () => {
                 </div>
                 <div className="w-full md:w-2/3 flex flex-col justify-center">
                   <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-3xl font-bold font-serif italic">{plugin.name}</h3>
+                    <h3 className="text-3xl font-bold font-serif">{plugin.name}</h3>
                     {plugin.price !== null && plugin.price !== undefined && (
                       <span className="text-xl font-medium text-primary/80">${plugin.price}</span>
                     )}
@@ -486,7 +486,7 @@ const Footer = () => {
         </div>
         
         <p className="text-sm text-neutral-600">
-          © {new Date().getFullYear()} Sammy Tweedy
+          © {new Date().getFullYear()} <span className="italic">Sammy Tweedy</span>
         </p>
       </div>
     </footer>

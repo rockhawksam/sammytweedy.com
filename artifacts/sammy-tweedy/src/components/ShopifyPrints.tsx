@@ -71,7 +71,7 @@ function ProductCard({ product }: { product: ShopifyProduct }) {
 
       {/* Info */}
       <div className="flex-1 flex flex-col items-center text-center">
-        <h3 className="text-lg font-bold font-serif italic mb-1 leading-snug">{product.title}</h3>
+        <h3 className="text-lg font-bold font-serif mb-1 leading-snug">{product.title}</h3>
         {product.description && (
           <p className="text-sm text-neutral-500 mb-3 line-clamp-2 leading-relaxed">
             {product.description}
@@ -134,7 +134,7 @@ export function ShopifyPrints() {
   return (
     <section id="prints" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-4xl md:text-5xl font-serif italic font-bold mb-12 text-center">Prints</h2>
+        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Prints</h2>
 
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">

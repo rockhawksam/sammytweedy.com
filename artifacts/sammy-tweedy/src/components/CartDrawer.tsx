@@ -29,7 +29,7 @@ export function CartDrawer() {
         <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
           <div className="flex items-center gap-3">
             <ShoppingBag size={20} />
-            <h2 className="text-lg font-bold font-serif italic">Your Cart</h2>
+            <h2 className="text-lg font-bold font-serif">Your Cart</h2>
             {lines.length > 0 && (
               <span className="text-xs bg-white text-black font-bold rounded-full w-5 h-5 flex items-center justify-center">
                 {lines.reduce((s, l) => s + l.quantity, 0)}
@@ -49,7 +49,7 @@ export function CartDrawer() {
           {lines.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-neutral-500 gap-4 py-20">
               <ShoppingBag size={40} strokeWidth={1} />
-              <p className="italic">Your cart is empty.</p>
+              <p>Your cart is empty.</p>
             </div>
           ) : (
             lines.map((line) => {

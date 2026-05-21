@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import {
   useListTourDates,
@@ -32,7 +32,7 @@ const NAV_LINKS = [
   { href: "#prints", label: "Prints" },
 ];
 
-const Navbar = () => {
+const Navbar = ({ showLogo }: { showLogo: boolean }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { itemCount, openCart } = useCart();
@@ -52,7 +52,12 @@ const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="#home" className="text-xl font-serif italic font-black rainbow-text">
+        <a
+          href="#home"
+          className={`text-xl font-serif italic font-black rainbow-text transition-all duration-300 ${
+            showLogo ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-1 pointer-events-none"
+          }`}
+        >
           Sammy Tweedy
         </a>
 
@@ -113,14 +118,14 @@ const Navbar = () => {
 // ==========================================
 // HERO
 // ==========================================
-const Hero = () => {
+const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | null> }) => {
   return (
     <section id="home" className="min-h-screen flex items-center justify-center pt-24 pb-12 relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-white/5 rounded-full blur-[120px] pointer-events-none opacity-50"></div>
       
       <div className="container mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center text-center max-w-4xl">
-        <h1 className="text-6xl md:text-8xl lg:text-9xl font-black italic font-serif rainbow-text mb-8 leading-tight">
+        <h1 ref={titleRef} className="text-6xl md:text-8xl lg:text-9xl font-black italic font-serif rainbow-text mb-8 leading-tight">
           Sammy Tweedy
         </h1>
         
@@ -485,16 +490,30 @@ const Footer = () => {
 // MAIN PAGE
 // ==========================================
 function HomeInner() {
+  const heroTitleRef = useRef<HTMLHeadingElement>(null);
+  const [heroVisible, setHeroVisible] = useState(true);
+
   useEffect(() => {
     document.documentElement.classList.add('dark');
   }, []);
 
+  useEffect(() => {
+    const el = heroTitleRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setHeroVisible(entry.isIntersecting),
+      { threshold: 0 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
-      <Navbar />
+      <Navbar showLogo={!heroVisible} />
       <CartDrawer />
       <main>
-        <Hero />
+        <Hero titleRef={heroTitleRef} />
         <Releases />
         <TourDates />
         <Merch />

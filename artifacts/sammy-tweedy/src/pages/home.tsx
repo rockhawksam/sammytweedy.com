@@ -456,7 +456,7 @@ const Footer = () => {
       <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
         <h2
           className="text-3xl font-serif italic font-black rainbow-text mb-8"
-          style={{ filter: "drop-shadow(0 0 18px rgba(255,255,255,0.55)) drop-shadow(0 0 6px rgba(255,255,255,0.4))" }}
+          style={{ filter: "drop-shadow(0 0 40px rgba(255,255,255,0.95)) drop-shadow(0 0 16px rgba(255,255,255,0.85)) drop-shadow(0 0 6px rgba(255,255,255,1))" }}
         >Sammy Tweedy</h2>
         
         <div className="flex gap-6 mb-12">

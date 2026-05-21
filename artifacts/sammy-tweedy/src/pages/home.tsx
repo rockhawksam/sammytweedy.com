@@ -53,15 +53,14 @@ const Navbar = ({ showLogo }: { showLogo: boolean }) => {
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <div className="relative flex items-center" style={{ minWidth: "22px" }}>
-          {/* Heart — visible at top of page */}
-          <Heart
-            size={22}
-            fill="#e53535"
-            color="#e53535"
-            className={`transition-all duration-300 ${
-              showLogo ? "opacity-0 scale-75" : "opacity-100 scale-100"
-            }`}
-          />
+          {/* Hearts — visible at top of page */}
+          <div className={`flex items-center gap-1.5 transition-all duration-300 ${
+            showLogo ? "opacity-0 scale-75" : "opacity-100 scale-100"
+          }`}>
+            {[0,1,2,3].map(i => (
+              <Heart key={i} size={17} fill="#e53535" color="#e53535" />
+            ))}
+          </div>
           {/* Sammy Tweedy — fades in once scrolled past hero */}
           <a
             href="#home"

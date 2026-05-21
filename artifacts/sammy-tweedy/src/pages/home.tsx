@@ -7,7 +7,7 @@ import {
   useListPlugins,
 } from "@workspace/api-client-react";
 import { format } from "date-fns";
-import { ArrowRight, Instagram, Music, ArrowUpRight, Menu, X, ShoppingBag, Heart } from "lucide-react";
+import { ArrowRight, Instagram, Music, ArrowUpRight, Menu, X, ShoppingBag } from "lucide-react";
 import { FaSpotify, FaBandcamp, FaSoundcloud, FaYoutube, FaApple } from "react-icons/fa";
 import { CartProvider, useCart } from "../lib/cartContext";
 import { CartDrawer } from "../components/CartDrawer";
@@ -51,33 +51,26 @@ const Navbar = ({ showLogo }: { showLogo: boolean }) => {
           : "bg-transparent py-6"
       }`}
     >
-      <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <div className="relative flex items-center" style={{ minWidth: "22px" }}>
-          {/* Hearts — visible at top of page */}
-          <div className={`flex items-center gap-1.5 transition-all duration-300 ${
-            showLogo ? "opacity-0 scale-75" : "opacity-100 scale-100"
-          }`}>
-            {[0,1,2,3].map(i => (
-              <Heart key={i} size={17} fill="#e53535" color="#e53535" />
-            ))}
-          </div>
-          {/* Sammy Tweedy — fades in once scrolled past hero */}
-          <a
-            href="#home"
-            className={`absolute left-0 whitespace-nowrap text-xl font-serif italic font-black rainbow-text transition-all duration-300 ${
-              showLogo ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1 pointer-events-none"
-            }`}
-          >
-            Sammy Tweedy
-          </a>
-        </div>
-
-        {/* Desktop nav */}
+      <div className="container mx-auto px-6 md:px-12 relative flex items-center justify-between">
+        {/* LEFT: Desktop nav links */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide rainbow-nav">
           {NAV_LINKS.map(({ href, label }) => (
             <a key={href} href={href}>{label}</a>
           ))}
         </nav>
+
+        {/* CENTER: Sammy Tweedy — fades in once scrolled past hero */}
+        <a
+          href="#home"
+          className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xl font-serif italic font-black rainbow-text transition-all duration-300 ${
+            showLogo ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1 pointer-events-none"
+          }`}
+        >
+          Sammy Tweedy
+        </a>
+
+        {/* Mobile placeholder to keep cart right-aligned */}
+        <div className="md:hidden" />
 
         <div className="flex items-center gap-2">
           {/* Cart button */}

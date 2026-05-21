@@ -212,6 +212,24 @@ const TourDates = () => {
 // ==========================================
 // RELEASES
 // ==========================================
+const MUSIC_PLATFORMS = [
+  {
+    label: "Spotify",
+    href: "https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P",
+    icon: FaSpotify,
+  },
+  {
+    label: "Apple Music",
+    href: "https://music.apple.com/us/artist/sammy-tweedy/1523719927",
+    icon: Music,
+  },
+  {
+    label: "Bandcamp",
+    href: "https://sammytweedy.bandcamp.com/",
+    icon: FaBandcamp,
+  },
+];
+
 const Releases = () => {
   const { data: releases, isLoading } = useListReleases();
 
@@ -220,6 +238,22 @@ const Releases = () => {
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex items-end justify-between mb-12">
           <h2 className="text-4xl md:text-5xl font-serif italic font-bold">Music</h2>
+        </div>
+
+        {/* Platform links */}
+        <div className="flex flex-wrap gap-4 mb-16">
+          {MUSIC_PLATFORMS.map(({ label, href, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 px-6 py-3 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white hover:text-black hover:border-white transition-all text-sm font-medium"
+            >
+              <Icon size={17} />
+              {label}
+            </a>
+          ))}
         </div>
         
         {isLoading ? (

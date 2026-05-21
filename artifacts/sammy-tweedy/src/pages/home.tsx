@@ -123,6 +123,29 @@ const Navbar = ({ showLogo }: { showLogo: boolean }) => {
 // HERO
 // ==========================================
 const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | null> }) => {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setEmail("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  };
+
   return (
     <section id="home" className="min-h-screen flex items-center justify-center pt-24 pb-12 relative overflow-hidden">
       {/* Background glow */}
@@ -136,30 +159,37 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
         <p className="text-xl md:text-2xl text-neutral-400 mb-12 max-w-2xl font-light leading-relaxed">
           Get updates.
         </p>
-        
-        <form 
-          action="https://f2d3b504.sibforms.com/serve/MUIFAHtmNhubi9bRRgW_b5Q56O4c_1SafV6i8TyUAvjINS6Uplk_Y8JZYy-9EjID11ygHCCJWmCq3tauofcpgALbZetVmRNpq-0Q3l7vx_jAB26w-KlXdYJbdVICRMx32yZL-oj5-EpQvdAPO4nuHr6xi8EM64sBgtrZxWlWW2qVyHUG74uq2p2Iv6bJEZtV793iuLkXHtR4AvPXaA==" 
-          method="post" 
-          data-type="subscription"
-          target="_blank"
-          className="w-full max-w-md flex flex-col sm:flex-row gap-3"
-        >
-          <input 
-            type="email" 
-            name="EMAIL" 
-            placeholder="Email address" 
-            required 
-            className="flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all font-sans"
-          />
-          <button 
-            type="submit"
-            className="bg-white text-black font-semibold rounded-full px-8 py-4 hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2"
-          >
-            Subscribe <ArrowRight size={18} />
-          </button>
-          <input type="text" name="email_address_check" value="" className="hidden" readOnly />
-          <input type="hidden" name="locale" value="en" />
-        </form>
+
+        {status === "success" ? (
+          <p className="text-neutral-300 text-lg font-sans">You're subscribed.</p>
+        ) : (
+          <>
+            <form
+              onSubmit={handleSubmit}
+              className="w-full max-w-md flex flex-col sm:flex-row gap-3"
+            >
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="Email address"
+                required
+                disabled={status === "loading"}
+                className="flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all font-sans disabled:opacity-50"
+              />
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                className="bg-white text-black font-semibold rounded-full px-8 py-4 hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                {status === "loading" ? "..." : <> Subscribe <ArrowRight size={18} /></>}
+              </button>
+            </form>
+            {status === "error" && (
+              <p className="mt-3 text-red-400 text-sm font-sans">Something went wrong — please try again.</p>
+            )}
+          </>
+        )}
       </div>
     </section>
   );

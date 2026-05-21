@@ -7,6 +7,7 @@ import printsRouter from "./prints";
 import pluginsRouter from "./plugins";
 import featuredRouter from "./featured";
 import shopifyRouter from "./shopify";
+import subscribeRouter from "./subscribe";
 
 const router: IRouter = Router();
 
@@ -18,5 +19,6 @@ router.use(printsRouter);
 router.use(pluginsRouter);
 router.use(featuredRouter);
 router.use(shopifyRouter);
+router.use(subscribeRouter);
 
 export default router;

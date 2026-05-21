@@ -204,7 +204,7 @@ const TourDates = () => {
   return (
     <section id="tour" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Upcoming Shows</h2>
+        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Shows</h2>
         
         {isLoading ? (
           <div className="space-y-4">

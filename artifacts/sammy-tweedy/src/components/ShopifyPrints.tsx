@@ -142,11 +142,7 @@ export function ShopifyPrints() {
               <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse" />
             ))}
           </div>
-        ) : error ? (
-          <p className="text-red-400 italic">{error}</p>
-        ) : products.length === 0 ? (
-          <p className="text-neutral-500 italic text-center w-full">No prints available right now.</p>
-        ) : (
+        ) : error || products.length === 0 ? null : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />

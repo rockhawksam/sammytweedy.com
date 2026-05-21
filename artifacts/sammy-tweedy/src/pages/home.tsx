@@ -187,9 +187,7 @@ const TourDates = () => {
               <div key={i} className="h-20 bg-white/5 rounded-xl animate-pulse"></div>
             ))}
           </div>
-        ) : !tourDates?.length ? (
-          <p className="text-neutral-500 italic text-center w-full">No upcoming tour dates at the moment.</p>
-        ) : (
+        ) : !tourDates?.length ? null : (
           <div className="flex flex-col gap-4 max-w-2xl mx-auto w-full">
             {tourDates.map(date => (
               <div key={date.id} className="group relative flex flex-col items-center text-center p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-all gap-3">
@@ -352,9 +350,7 @@ const Merch = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse" />)}
           </div>
-        ) : !merch?.length ? (
-          <p className="text-neutral-500 italic text-center w-full">No merch available right now.</p>
-        ) : (
+        ) : !merch?.length ? null : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {merch.map(item => (
               <a

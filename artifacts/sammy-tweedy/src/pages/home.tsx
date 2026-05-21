@@ -176,7 +176,7 @@ const TourDates = () => {
             ))}
           </div>
         ) : !tourDates?.length ? (
-          <p className="text-neutral-500 italic">No upcoming tour dates at the moment.</p>
+          <p className="text-neutral-500 italic text-center w-full">No upcoming tour dates at the moment.</p>
         ) : (
           <div className="flex flex-col gap-4 max-w-2xl mx-auto w-full">
             {tourDates.map(date => (
@@ -341,7 +341,7 @@ const Merch = () => {
             {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse" />)}
           </div>
         ) : !merch?.length ? (
-          <p className="text-neutral-500 italic">No merch available right now.</p>
+          <p className="text-neutral-500 italic text-center w-full">No merch available right now.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {merch.map(item => (

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <style>
+      .glyph { font-family: 'Times New Roman', Georgia, serif; fill: white; }
+      .line  { stroke: white; fill: none; }
+    </style>
+  </defs>
+
+  <!-- ── Hebrew glyphs ──────────────────────────────────────── -->
+  <text class="glyph" x="18"  y="110" font-size="88" opacity="0.10" transform="rotate(-4,18,110)">א</text>
+  <text class="glyph" x="310" y="88"  font-size="72" opacity="0.08" transform="rotate(7,310,88)">ש</text>
+  <text class="glyph" x="480" y="175" font-size="66" opacity="0.09" transform="rotate(-9,480,175)">מ</text>
+  <text class="glyph" x="90"  y="310" font-size="80" opacity="0.07" transform="rotate(5,90,310)">ל</text>
+  <text class="glyph" x="420" y="340" font-size="70" opacity="0.09" transform="rotate(-6,420,340)">ח</text>
+  <text class="glyph" x="210" y="490" font-size="82" opacity="0.08" transform="rotate(3,210,490)">ה</text>
+  <text class="glyph" x="510" y="510" font-size="60" opacity="0.07" transform="rotate(-11,510,510)">ב</text>
+  <text class="glyph" x="30"  y="560" font-size="55" opacity="0.07" transform="rotate(8,30,560)">ת</text>
+  <text class="glyph" x="350" y="580" font-size="50" opacity="0.07" transform="rotate(-3,350,580)">ק</text>
+  <text class="glyph" x="160" y="185" font-size="44" opacity="0.06" transform="rotate(12,160,185)">נ</text>
+  <text class="glyph" x="540" y="60"  font-size="42" opacity="0.065" transform="rotate(-7,540,60)">ר</text>
+
+  <!-- ── Cybernetic angular line work ───────────────────────── -->
+  <g class="line" stroke-width="0.8" opacity="0.08">
+    <path d="M0,200 L55,200 L75,182 L140,182"/>
+    <path d="M600,380 L545,380 L525,362 L460,362"/>
+    <path d="M0,440 L40,440 L60,420 L110,420 L130,440 L200,440"/>
+    <path d="M600,130 L550,130 L530,148 L480,148"/>
+    <path d="M290,0  L290,50  L308,68  L308,120"/>
+    <path d="M450,600 L450,545 L432,527 L432,475"/>
+    <path d="M130,600 L130,560 L148,542 L148,490 L130,472 L130,420"/>
+  </g>
+
+  <!-- Circuit node boxes -->
+  <g class="line" stroke-width="0.7" opacity="0.085">
+    <rect x="136" y="172" width="28" height="18" rx="2"/>
+    <rect x="452" y="354" width="26" height="16" rx="2"/>
+    <rect x="296" y="58"  width="24" height="16" rx="2"/>
+    <rect x="438" y="465" width="22" height="14" rx="2"/>
+  </g>
+
+  <!-- Circuit junction dots -->
+  <g fill="white" opacity="0.10">
+    <circle cx="140" cy="182" r="2.5"/>
+    <circle cx="460" cy="362" r="2.5"/>
+    <circle cx="308" cy="120" r="2.5"/>
+    <circle cx="432" cy="475" r="2.5"/>
+    <circle cx="200" cy="440" r="2.0"/>
+    <circle cx="480" cy="148" r="2.0"/>
+    <circle cx="130" cy="420" r="2.0"/>
+  </g>
+
+  <!-- Angular sigil marks -->
+  <g class="line" stroke-width="0.7" opacity="0.075">
+    <path d="M490,22 L510,10 L530,22 L530,50 L510,60"/>
+    <path d="M510,10 L510,60"/>
+    <path d="M22,500 L38,488 L54,500 L54,570"/>
+    <path d="M22,520 L54,520"/>
+    <path d="M255,265 L270,250 L285,265 L270,285 Z"/>
+    <path d="M270,250 L270,240"/>
+    <path d="M270,285 L270,295"/>
+  </g>
+
+  <!-- Faint grid lines for depth -->
+  <g class="line" stroke-width="0.3" opacity="0.045">
+    <line x1="0"   y1="80"  x2="600" y2="80"/>
+    <line x1="0"   y1="310" x2="600" y2="310"/>
+    <line x1="0"   y1="530" x2="600" y2="530"/>
+    <line x1="180" y1="0"   x2="180" y2="600"/>
+    <line x1="400" y1="0"   x2="400" y2="600"/>
+  </g>
+</svg>

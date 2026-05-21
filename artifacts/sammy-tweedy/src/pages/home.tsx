@@ -267,9 +267,9 @@ const Releases = () => {
               className="group flex items-center justify-between px-7 py-5 rounded-2xl border border-white/8 bg-white/[0.025] hover:bg-white/[0.055] transition-all duration-200"
             >
               <div className="flex items-center gap-5">
-                <Icon size={28} className="text-white/70" />
+                <Icon size={28} style={{ color }} />
                 <div>
-                  <div className="text-xl font-bold tracking-tight leading-none mb-1">{label}</div>
+                  <div className="text-xl font-bold tracking-tight leading-none mb-1" style={{ color }}>{label}</div>
                   <div className="text-xs text-neutral-500 font-medium">{sub}</div>
                 </div>
               </div>

@@ -57,16 +57,9 @@ const Navbar = () => {
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
-          {NAV_LINKS.map(({ href, label }, i) => (
-            <a
-              key={href}
-              href={href}
-              className="rainbow-nav-link"
-              style={{ animationDelay: `${-i * 5}s` }}
-            >
-              {label}
-            </a>
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide rainbow-nav">
+          {NAV_LINKS.map(({ href, label }) => (
+            <a key={href} href={href}>{label}</a>
           ))}
         </nav>
 
@@ -99,19 +92,18 @@ const Navbar = () => {
       {/* Mobile dropdown */}
       {menuOpen && (
         <nav className="md:hidden border-t border-white/5 mt-2">
-          <div className="flex flex-col items-start gap-0 px-6 py-4">
-            {NAV_LINKS.map(({ href, label }, i) => (
+          <nav className="rainbow-nav flex flex-col items-start gap-0 px-6 py-4">
+            {NAV_LINKS.map(({ href, label }) => (
               <a
                 key={href}
                 href={href}
-                className="rainbow-nav-link py-3 text-base font-medium tracking-wide w-full border-b border-white/5 last:border-0"
-                style={{ animationDelay: `${-i * 5}s` }}
+                className="py-3 text-base font-medium tracking-wide w-full border-b border-white/5 last:border-0"
                 onClick={() => setMenuOpen(false)}
               >
                 {label}
               </a>
             ))}
-          </div>
+          </nav>
         </nav>
       )}
     </header>

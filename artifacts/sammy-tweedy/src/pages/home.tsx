@@ -454,10 +454,11 @@ const Footer = () => {
   return (
     <footer className="py-24 border-t border-white/10 bg-black text-center flex flex-col items-center">
       <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
-        <h2
-          className="text-3xl font-serif italic font-black rainbow-text-reverse mb-8"
+        <a
+          href="#home"
+          className="text-3xl font-serif italic font-black rainbow-text-reverse mb-8 hover:opacity-80 transition-opacity"
           style={{ filter: "drop-shadow(0 0 28px rgba(255,255,255,0.75)) drop-shadow(0 0 10px rgba(255,255,255,0.65)) drop-shadow(0 0 4px rgba(255,255,255,0.9))" }}
-        >Sammy Tweedy</h2>
+        >Sammy Tweedy</a>
         
         <div className="flex gap-6 mb-12">
           <a href="https://www.instagram.com/sammytweedy/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">

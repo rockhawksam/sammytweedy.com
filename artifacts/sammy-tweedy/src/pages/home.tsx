@@ -281,27 +281,18 @@ const Releases = () => {
       <div className="container mx-auto px-6 md:px-12">
         <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Music</h2>
 
-        {/* Platform banners */}
-        <div className="flex flex-col gap-3 mb-16 max-w-2xl mx-auto">
-          {MUSIC_PLATFORMS.map(({ label, href, icon: Icon, color, sub }) => (
+        {/* Platform links */}
+        <div className="flex flex-wrap justify-center gap-4 mb-16">
+          {MUSIC_PLATFORMS.map(({ label, href, icon: Icon, color }) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between px-7 py-5 rounded-2xl border border-white/8 bg-white/[0.025] hover:bg-white/[0.055] transition-all duration-200"
+              className="group flex items-center gap-2.5 px-5 py-3 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.09] transition-colors duration-200 text-sm font-medium text-white"
             >
-              <div className="flex items-center gap-5">
-                <Icon size={28} style={{ color }} />
-                <div>
-                  <div className="text-xl font-bold tracking-tight leading-none mb-1" style={{ color }}>{label}</div>
-                  <div className="text-xs text-neutral-500 font-medium">{sub}</div>
-                </div>
-              </div>
-              <ArrowUpRight
-                size={20}
-                className="text-neutral-600 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200"
-              />
+              <Icon size={16} style={{ color }} />
+              {label}
             </a>
           ))}
         </div>

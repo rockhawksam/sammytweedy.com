@@ -7,7 +7,7 @@ import {
   useListPlugins,
 } from "@workspace/api-client-react";
 import { format } from "date-fns";
-import { ArrowRight, Instagram, Music, ArrowUpRight, Menu, X, ShoppingBag } from "lucide-react";
+import { ArrowRight, Instagram, Music, ArrowUpRight } from "lucide-react";
 import { FaSpotify, FaBandcamp, FaSoundcloud, FaYoutube, FaApple } from "react-icons/fa";
 import { CartProvider, useCart } from "../lib/cartContext";
 import { CartDrawer } from "../components/CartDrawer";
@@ -34,8 +34,6 @@ const NAV_LINKS = [
 
 const Navbar = ({ showLogo }: { showLogo: boolean }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { itemCount, openCart } = useCart();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -46,7 +44,7 @@ const Navbar = ({ showLogo }: { showLogo: boolean }) => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || menuOpen
+        scrolled
           ? "bg-background/90 backdrop-blur-md border-b border-white/5 py-4"
           : "bg-transparent py-6"
       }`}
@@ -69,52 +67,8 @@ const Navbar = ({ showLogo }: { showLogo: boolean }) => {
           Sammy Tweedy
         </a>
 
-        {/* Mobile placeholder to keep cart right-aligned */}
-        <div className="md:hidden" />
-
-        <div className="flex items-center gap-2">
-          {/* Cart button */}
-          <button
-            onClick={openCart}
-            className="relative p-2 text-white/80 hover:text-white transition-colors"
-            aria-label="Open cart"
-          >
-            <ShoppingBag size={20} />
-            {itemCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-white text-black text-[10px] font-bold rounded-full flex items-center justify-center">
-                {itemCount}
-              </span>
-            )}
-          </button>
-
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden p-2 text-white/80 hover:text-white transition-colors"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
+        <div />
       </div>
-
-      {/* Mobile dropdown */}
-      {menuOpen && (
-        <nav className="md:hidden border-t border-white/5 mt-2">
-          <nav className="rainbow-nav flex flex-col items-start gap-0 px-6 py-4">
-            {NAV_LINKS.map(({ href, label }) => (
-              <a
-                key={href}
-                href={href}
-                className="py-3 text-base font-medium tracking-wide w-full border-b border-white/5 last:border-0"
-                onClick={() => setMenuOpen(false)}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-        </nav>
-      )}
     </header>
   );
 };
@@ -156,10 +110,6 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
           Sammy Tweedy
         </h1>
         
-        <p className="text-xl md:text-2xl text-neutral-400 mb-12 max-w-2xl font-light leading-relaxed">
-          Get updates.
-        </p>
-
         {status === "success" ? (
           <p className="text-neutral-300 text-lg font-sans">You're subscribed.</p>
         ) : (
@@ -182,7 +132,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
                 disabled={status === "loading"}
                 className="bg-white text-black font-semibold rounded-full px-8 py-4 hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                {status === "loading" ? "..." : <> Subscribe <ArrowRight size={18} /></>}
+                {status === "loading" ? "..." : <>Get Updates <ArrowRight size={18} /></>}
               </button>
             </form>
             {status === "error" && (
@@ -255,21 +205,18 @@ const MUSIC_PLATFORMS = [
     href: "https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P",
     icon: FaSpotify,
     color: "#1DB954",
-    sub: "Stream on Spotify",
   },
   {
     label: "Apple Music",
     href: "https://music.apple.com/us/artist/sammy-tweedy/1523719927",
     icon: FaApple,
     color: "#fc3c44",
-    sub: "Listen on Apple Music",
   },
   {
     label: "Bandcamp",
     href: "https://sammytweedy.bandcamp.com/",
     icon: FaBandcamp,
     color: "#1da0c3",
-    sub: "Buy & stream on Bandcamp",
   },
 ];
 
@@ -289,10 +236,11 @@ const Releases = () => {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-2.5 px-5 py-3 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.09] transition-colors duration-200 text-sm font-medium text-white"
+              aria-label={label}
+              title={label}
+              className="p-2 text-white transition-opacity duration-200 hover:opacity-70"
             >
-              <Icon size={16} style={{ color }} />
-              {label}
+              <Icon size={30} style={{ color }} aria-hidden="true" />
             </a>
           ))}
         </div>

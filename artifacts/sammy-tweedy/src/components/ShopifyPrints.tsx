@@ -119,7 +119,7 @@ function ProductCard({ product }: { product: ShopifyProduct }) {
   );
 }
 
-export function ShopifyPrints() {
+export function ShopifyMerch() {
   const [products, setProducts] = useState<ShopifyProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -127,14 +127,14 @@ export function ShopifyPrints() {
   useEffect(() => {
     getProducts()
       .then(setProducts)
-      .catch((err) => setError(err.message ?? "Failed to load prints"))
+      .catch((err) => setError(err.message ?? "Failed to load merch"))
       .finally(() => setLoading(false));
   }, []);
 
   return (
-    <section id="prints" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
+    <section id="merch" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Prints</h2>
+        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Merch</h2>
 
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">

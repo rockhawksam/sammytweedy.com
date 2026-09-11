@@ -3,14 +3,14 @@ import { Link } from "wouter";
 import {
   useListTourDates,
   useListReleases,
-  useListMerch,
   useListPlugins,
 } from "@workspace/api-client-react";
 import { format } from "date-fns";
-import { ArrowRight, Music, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Music } from "lucide-react";
 import { FaSpotify, FaBandcamp, FaYoutube, FaApple, FaInstagram } from "react-icons/fa";
 import { CartProvider, useCart } from "../lib/cartContext";
 import { CartDrawer } from "../components/CartDrawer";
+import { ShopifyMerch } from "../components/ShopifyPrints";
 
 // ==========================================
 // PLACEHOLDER COMPONENTS
@@ -310,54 +310,6 @@ const Releases = () => {
 };
 
 // ==========================================
-// MERCH
-// ==========================================
-const Merch = () => {
-  const { data: merch, isLoading } = useListMerch();
-
-  return (
-    <section id="merch" className="py-24 md:py-32 border-t border-white/5">
-      <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Merch</h2>
-        {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map(i => <div key={i} className="aspect-[4/5] bg-white/5 rounded-2xl animate-pulse" />)}
-          </div>
-        ) : !merch?.length ? null : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {merch.map(item => (
-              <a
-                key={item.id}
-                href={item.buyUrl || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <div className="aspect-[4/5] rounded-2xl overflow-hidden mb-6 border border-white/5 bg-white/[0.02]">
-                  {item.imageUrl ? (
-                    <img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  ) : (
-                    <ImagePlaceholder />
-                  )}
-                </div>
-                <div className="flex flex-col items-center text-center gap-1">
-                  <h3 className="text-xl font-bold font-serif mb-1">{item.name}</h3>
-                  {item.category && <p className="text-sm text-neutral-500">{item.category}</p>}
-                  <p className="text-lg text-primary/80">${item.price}</p>
-                  <div className="mt-2 w-9 h-9 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
-                    <ArrowUpRight size={16} />
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
-  );
-};
-
-// ==========================================
 // PLUGINS
 // ==========================================
 const Plugins = () => {
@@ -480,7 +432,7 @@ function HomeInner() {
         <Hero titleRef={heroTitleRef} />
         <Releases />
         <TourDates />
-        <Merch />
+        <ShopifyMerch />
       </main>
       <Footer />
     </div>

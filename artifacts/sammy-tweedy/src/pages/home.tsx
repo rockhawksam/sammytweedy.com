@@ -11,7 +11,6 @@ import { ArrowRight, Music, ArrowUpRight } from "lucide-react";
 import { FaSpotify, FaBandcamp, FaYoutube, FaApple, FaInstagram } from "react-icons/fa";
 import { CartProvider, useCart } from "../lib/cartContext";
 import { CartDrawer } from "../components/CartDrawer";
-import { ShopifyPrints } from "../components/ShopifyPrints";
 
 // ==========================================
 // PLACEHOLDER COMPONENTS
@@ -28,7 +27,6 @@ const ImagePlaceholder = () => (
 const NAV_LINKS = [
   { href: "#releases", label: "Links" },
   { href: "#tour", label: "Shows" },
-  { href: "#prints", label: "Prints" },
   { href: "#merch", label: "Merch" },
 ];
 
@@ -482,7 +480,6 @@ function HomeInner() {
         <Hero titleRef={heroTitleRef} />
         <Releases />
         <TourDates />
-        <ShopifyPrints />
         <Merch />
       </main>
       <Footer />

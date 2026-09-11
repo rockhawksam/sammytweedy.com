@@ -201,16 +201,16 @@ const TourDates = () => {
 // ==========================================
 const MUSIC_PLATFORMS = [
   {
-    label: "Spotify",
-    href: "https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P",
-    icon: FaSpotify,
-    color: "#1DB954",
-  },
-  {
     label: "Apple Music",
     href: "https://music.apple.com/us/artist/sammy-tweedy/1523719927",
     icon: FaApple,
     color: "#fc3c44",
+  },
+  {
+    label: "Spotify",
+    href: "https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P",
+    icon: FaSpotify,
+    color: "#1DB954",
   },
   {
     label: "Bandcamp",

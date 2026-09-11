@@ -134,7 +134,7 @@ export function ShopifyMerch() {
   return (
     <section id="merch" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Merch</h2>
+        <h2 className="text-3xl md:text-4xl font-serif font-bold mb-12 text-center">Merch</h2>
 
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">

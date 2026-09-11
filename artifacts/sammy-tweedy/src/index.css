@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -95,8 +95,8 @@
   --chart-4: 212 96% 62%;
   --chart-5: 271 81% 60%;
   --radius: 0.5rem;
-  --app-font-sans: 'DM Sans', sans-serif;
-  --app-font-serif: 'Instrument Serif', serif;
+  --app-font-sans: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  --app-font-serif: Helvetica, 'Helvetica Neue', Arial, sans-serif;
   --app-font-mono: Menlo, monospace;
 }
 
@@ -158,6 +158,10 @@
   -webkit-background-clip: text;
   color: transparent;
   animation: rainbow-reverse 20s infinite linear;
+}
+
+.wordmark-font {
+  font-family: 'Instrument Serif', serif;
 }
 
 .rainbow-text {

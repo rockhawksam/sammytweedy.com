@@ -58,7 +58,7 @@ const Navbar = ({ showLogo }: { showLogo: boolean }) => {
         {/* CENTER: Sammy Tweedy — fades in once scrolled past hero */}
         <a
           href="#home"
-          className={`absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xl font-serif italic font-black rainbow-text transition-all duration-300 ${
+          className={`wordmark-font absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xl italic font-black rainbow-text transition-all duration-300 ${
             showLogo ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1 pointer-events-none"
           }`}
         >
@@ -104,7 +104,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-white/5 rounded-full blur-[120px] pointer-events-none opacity-50"></div>
       
       <div className="container mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center text-center max-w-4xl">
-        <h1 ref={titleRef} className="text-6xl md:text-8xl lg:text-9xl font-black italic font-serif rainbow-text mb-8 leading-tight">
+        <h1 ref={titleRef} className="wordmark-font text-6xl md:text-8xl lg:text-9xl font-black italic rainbow-text mb-8 leading-tight">
           Sammy Tweedy
         </h1>
         
@@ -152,7 +152,7 @@ const TourDates = () => {
   return (
     <section id="tour" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Shows</h2>
+        <h2 className="text-3xl md:text-4xl font-serif font-bold mb-12 text-center">Shows</h2>
         
         {isLoading ? (
           <div className="space-y-4">
@@ -236,7 +236,7 @@ const Releases = () => {
   return (
     <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Links</h2>
+        <h2 className="text-3xl md:text-4xl font-serif font-bold mb-12 text-center">Links</h2>
 
         {/* Platform links */}
         <div className="flex flex-wrap justify-center gap-4 mb-16">
@@ -248,7 +248,7 @@ const Releases = () => {
               rel="noopener noreferrer"
               aria-label={label}
               title={label}
-              className="w-14 h-14 rounded-xl border border-white/10 bg-white/[0.07] flex items-center justify-center transition-all duration-200 hover:bg-white/[0.13] hover:border-white/20 hover:-translate-y-0.5"
+              className="w-14 h-14 rounded-full border border-white/10 bg-white/[0.07] flex items-center justify-center transition-all duration-200 hover:bg-white/[0.13] hover:border-white/20 hover:-translate-y-0.5"
             >
               <Icon size={30} style={{ color }} aria-hidden="true" />
             </a>
@@ -298,7 +298,7 @@ const Releases = () => {
                   <span className="text-xs uppercase tracking-widest text-primary/60 font-bold">{release.type}</span>
                   <span className="text-xs text-neutral-500">{format(new Date(release.releaseDate), "yyyy")}</span>
                 </div>
-                <h3 className="text-xl font-bold font-serif mb-1">{release.title}</h3>
+                <h3 className="text-lg font-bold font-serif mb-1">{release.title}</h3>
                 {release.description && <p className="text-sm text-neutral-400 line-clamp-2">{release.description}</p>}
               </div>
             ))}
@@ -318,7 +318,7 @@ const Plugins = () => {
   return (
     <section id="plugins" className="py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12">Music Toys</h2>
+        <h2 className="text-3xl md:text-4xl font-serif font-bold mb-12">Music Toys</h2>
         
         {isLoading ? (
           <div className="space-y-6">
@@ -341,7 +341,7 @@ const Plugins = () => {
                 </div>
                 <div className="w-full md:w-2/3 flex flex-col justify-center">
                   <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-3xl font-bold font-serif">{plugin.name}</h3>
+                    <h3 className="text-2xl font-bold font-serif">{plugin.name}</h3>
                     {plugin.price !== null && plugin.price !== undefined && (
                       <span className="text-xl font-medium text-primary/80">${plugin.price}</span>
                     )}
@@ -390,7 +390,7 @@ const Footer = () => {
       <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
         <a
           href="#home"
-          className="text-3xl font-serif italic font-black rainbow-text-reverse mb-8 hover:opacity-80 transition-opacity"
+          className="wordmark-font text-3xl italic font-black rainbow-text-reverse mb-8 hover:opacity-80 transition-opacity"
           style={{ filter: "drop-shadow(0 0 28px rgba(255,255,255,0.75)) drop-shadow(0 0 10px rgba(255,255,255,0.65)) drop-shadow(0 0 4px rgba(255,255,255,0.9))" }}
         >Sammy Tweedy</a>
         

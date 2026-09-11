@@ -7,8 +7,8 @@ import {
   useListPlugins,
 } from "@workspace/api-client-react";
 import { format } from "date-fns";
-import { ArrowRight, Instagram, Music, ArrowUpRight } from "lucide-react";
-import { FaSpotify, FaBandcamp, FaSoundcloud, FaYoutube, FaApple } from "react-icons/fa";
+import { ArrowRight, Music, ArrowUpRight } from "lucide-react";
+import { FaSpotify, FaBandcamp, FaYoutube, FaApple, FaInstagram } from "react-icons/fa";
 import { CartProvider, useCart } from "../lib/cartContext";
 import { CartDrawer } from "../components/CartDrawer";
 import { ShopifyPrints } from "../components/ShopifyPrints";
@@ -26,10 +26,10 @@ const ImagePlaceholder = () => (
 // NAVIGATION
 // ==========================================
 const NAV_LINKS = [
-  { href: "#releases", label: "Music" },
+  { href: "#releases", label: "Links" },
   { href: "#tour", label: "Shows" },
-  { href: "#merch", label: "Merch" },
   { href: "#prints", label: "Prints" },
+  { href: "#merch", label: "Merch" },
 ];
 
 const Navbar = ({ showLogo }: { showLogo: boolean }) => {
@@ -218,6 +218,18 @@ const MUSIC_PLATFORMS = [
     icon: FaBandcamp,
     color: "#1da0c3",
   },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/sammytweedy/",
+    icon: FaInstagram,
+    color: "#E4405F",
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@sammytweedy",
+    icon: FaYoutube,
+    color: "#FF0000",
+  },
 ];
 
 const Releases = () => {
@@ -226,7 +238,7 @@ const Releases = () => {
   return (
     <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Music</h2>
+        <h2 className="text-4xl md:text-5xl font-serif font-bold mb-12 text-center">Links</h2>
 
         {/* Platform links */}
         <div className="flex flex-wrap justify-center gap-4 mb-16">
@@ -238,7 +250,7 @@ const Releases = () => {
               rel="noopener noreferrer"
               aria-label={label}
               title={label}
-              className="p-2 text-white transition-opacity duration-200 hover:opacity-70"
+              className="w-14 h-14 rounded-xl border border-white/10 bg-white/[0.07] flex items-center justify-center transition-all duration-200 hover:bg-white/[0.13] hover:border-white/20 hover:-translate-y-0.5"
             >
               <Icon size={30} style={{ color }} aria-hidden="true" />
             </a>
@@ -432,24 +444,6 @@ const Footer = () => {
           style={{ filter: "drop-shadow(0 0 28px rgba(255,255,255,0.75)) drop-shadow(0 0 10px rgba(255,255,255,0.65)) drop-shadow(0 0 4px rgba(255,255,255,0.9))" }}
         >Sammy Tweedy</a>
         
-        <div className="flex gap-6 mb-12">
-          <a href="https://www.instagram.com/sammytweedy/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
-            <Instagram size={20} />
-          </a>
-          <a href="https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
-            <FaSpotify size={20} />
-          </a>
-          <a href="https://sammytweedy.bandcamp.com/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
-            <FaBandcamp size={20} />
-          </a>
-          <a href="https://soundcloud.com/sammy-tweedy" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
-            <FaSoundcloud size={20} />
-          </a>
-          <a href="https://www.youtube.com/@sammytweedy" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 transition-all">
-            <FaYoutube size={20} />
-          </a>
-        </div>
-        
         <p className="text-sm text-neutral-600">
           © {new Date().getFullYear()} <span className="italic">Sammy Tweedy</span>
         </p>
@@ -488,8 +482,8 @@ function HomeInner() {
         <Hero titleRef={heroTitleRef} />
         <Releases />
         <TourDates />
-        <Merch />
         <ShopifyPrints />
+        <Merch />
       </main>
       <Footer />
     </div>

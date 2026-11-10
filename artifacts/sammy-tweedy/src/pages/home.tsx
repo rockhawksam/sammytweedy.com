@@ -236,8 +236,6 @@ const Releases = () => {
   return (
     <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
-        <h2 className="text-3xl md:text-4xl font-serif font-bold mb-12 text-center">Links</h2>
-
         {/* Platform links */}
         <div className="flex flex-wrap justify-center gap-4 mb-16">
           {MUSIC_PLATFORMS.map(({ label, href, icon: Icon, color }) => (

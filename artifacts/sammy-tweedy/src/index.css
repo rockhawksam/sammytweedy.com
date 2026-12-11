@@ -164,6 +164,10 @@
   font-family: 'Instrument Serif', serif;
 }
 
+.times-font {
+  font-family: 'Times New Roman', Times, serif;
+}
+
 .rainbow-text {
   background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet, indigo, blue, green, yellow, orange, red);
   background-size: 200% auto;

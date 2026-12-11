@@ -21,11 +21,6 @@ const ImagePlaceholder = () => (
 // ==========================================
 // NAVIGATION
 // ==========================================
-const NAV_LINKS = [
-  { href: "#releases", label: "Links" },
-  { href: "#tour", label: "Shows" },
-];
-
 const Navbar = ({ showLogo }: { showLogo: boolean }) => {
   const [scrolled, setScrolled] = useState(false);
 
@@ -38,30 +33,21 @@ const Navbar = ({ showLogo }: { showLogo: boolean }) => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        showLogo && scrolled
           ? "bg-background/90 backdrop-blur-md border-b border-white/5 py-4"
-          : "bg-transparent py-6"
+          : "bg-transparent py-6 pointer-events-none"
       }`}
     >
-      <div className="container mx-auto px-6 md:px-12 relative flex items-center justify-between">
-        {/* LEFT: Desktop nav links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide rainbow-nav">
-          {NAV_LINKS.map(({ href, label }) => (
-            <a key={href} href={href}>{label}</a>
-          ))}
-        </nav>
-
+      <div className="container mx-auto px-6 md:px-12 relative flex items-center justify-center min-h-[28px]">
         {/* CENTER: Sammy Tweedy — fades in once scrolled past hero */}
         <a
           href="#home"
-          className={`wordmark-font absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xl italic font-black rainbow-text transition-all duration-300 ${
-            showLogo ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1 pointer-events-none"
+          className={`wordmark-font whitespace-nowrap text-xl italic font-black rainbow-text transition-all duration-300 ${
+            showLogo ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-1 pointer-events-none"
           }`}
         >
           Sammy Tweedy
         </a>
-
-        <div />
       </div>
     </header>
   );
@@ -146,44 +132,59 @@ const TourDates = () => {
   const { data: tourDates, isLoading } = useListTourDates();
 
   return (
-    <section id="tour" className="py-24 md:py-32 border-t border-white/5">
-      <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-serif font-bold mb-12 text-center">Shows</h2>
-        
+    <section id="tour" className="times-font py-20 md:py-28 border-t border-white/10">
+      <div className="container mx-auto px-6 md:px-12 max-w-xl">
+        <h2 className="text-2xl md:text-3xl font-normal tracking-tight text-neutral-100 text-center pb-4 border-b border-white/15">
+          Shows
+        </h2>
+
         {isLoading ? (
-          <div className="space-y-4">
+          <div className="divide-y divide-white/10">
             {[1, 2, 3].map(i => (
-              <div key={i} className="h-20 bg-white/5 rounded-xl animate-pulse"></div>
+              <div key={i} className="py-5 flex items-center justify-between gap-4">
+                <div className="h-4 w-24 bg-white/10 animate-pulse" />
+                <div className="h-4 w-40 bg-white/10 animate-pulse" />
+                <div className="h-4 w-14 bg-white/10 animate-pulse" />
+              </div>
             ))}
           </div>
-        ) : !tourDates?.length ? null : (
-          <div className="flex flex-col gap-4 max-w-2xl mx-auto w-full">
+        ) : !tourDates?.length ? (
+          <p className="pt-8 text-center text-base italic text-neutral-400">
+            No upcoming shows announced.
+          </p>
+        ) : (
+          <ul className="divide-y divide-white/10">
             {tourDates.map(date => (
-              <div key={date.id} className="group relative flex flex-col items-center text-center p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] transition-all gap-3">
-                <div className="text-base font-serif text-primary/80">
+              <li
+                key={date.id}
+                className="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6"
+              >
+                <div className="text-sm text-neutral-400 tabular-nums shrink-0 sm:w-28">
                   {format(new Date(date.date), "MMM d, yyyy")}
                 </div>
-                <div>
-                  <div className="text-lg font-bold">{date.venue}</div>
-                  <div className="text-neutral-400">{date.city}</div>
+                <div className="flex-1 min-w-0">
+                  <span className="text-lg text-neutral-100">{date.venue}</span>
+                  {date.city && (
+                    <span className="text-base text-neutral-400"> — {date.city}</span>
+                  )}
                 </div>
-                <div>
+                <div className="shrink-0 sm:text-right">
                   {date.isSoldOut ? (
-                    <span className="inline-block px-4 py-2 bg-white/10 text-neutral-400 rounded-full text-sm font-medium">Sold Out</span>
+                    <span className="text-sm italic text-neutral-500">Sold out</span>
                   ) : date.ticketUrl ? (
-                    <a 
-                      href={date.ticketUrl} 
-                      target="_blank" 
+                    <a
+                      href={date.ticketUrl}
+                      target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block px-6 py-3 border border-white/20 rounded-full text-sm font-medium hover:bg-white hover:text-black transition-all"
+                      className="text-sm text-neutral-200 underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white transition-colors"
                     >
                       Tickets
                     </a>
                   ) : null}
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
     </section>

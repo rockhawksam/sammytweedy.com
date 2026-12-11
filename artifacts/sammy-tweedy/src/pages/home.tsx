@@ -233,7 +233,7 @@ const Releases = () => {
     <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
         {/* Platform links */}
-        <div className="flex flex-wrap justify-center gap-4 mb-16">
+        <div className={`flex flex-wrap justify-center gap-5 md:gap-6 ${releases?.length || isLoading ? "mb-16" : ""}`}>
           {MUSIC_PLATFORMS.map(({ label, href, icon: Icon, color }) => (
             <a
               key={label}
@@ -242,9 +242,10 @@ const Releases = () => {
               rel="noopener noreferrer"
               aria-label={label}
               title={label}
-              className="w-14 h-14 rounded-full border border-white/10 bg-white/[0.07] flex items-center justify-center transition-all duration-200 hover:bg-white/[0.13] hover:border-white/20 hover:-translate-y-0.5"
+              style={{ "--brand": color } as React.CSSProperties}
+              className="platform-btn w-14 h-14 md:w-15 md:h-15"
             >
-              <Icon size={30} style={{ color }} aria-hidden="true" />
+              <Icon size={26} aria-hidden="true" />
             </a>
           ))}
         </div>

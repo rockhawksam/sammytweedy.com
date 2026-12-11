@@ -7,7 +7,7 @@ import {
 } from "@workspace/api-client-react";
 import { format } from "date-fns";
 import { ArrowRight, Music } from "lucide-react";
-import { FaSpotify, FaBandcamp, FaYoutube, FaApple, FaInstagram } from "react-icons/fa";
+import { FaSpotify, FaBandcamp } from "react-icons/fa";
 
 // ==========================================
 // PLACEHOLDER COMPONENTS
@@ -91,7 +91,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
         </h1>
         
         {status === "success" ? (
-          <p className="text-neutral-300 text-lg font-sans">You're subscribed.</p>
+          <p className="times-font text-neutral-300 text-lg">You're subscribed.</p>
         ) : (
           <>
             <form
@@ -110,13 +110,13 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="bg-white text-black font-semibold rounded-full px-8 py-4 hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 disabled:opacity-50"
+                className="times-font bg-white text-black font-normal text-lg rounded-full px-8 py-4 hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 disabled:opacity-50"
               >
                 {status === "loading" ? "..." : <>Get Updates <ArrowRight size={18} /></>}
               </button>
             </form>
             {status === "error" && (
-              <p className="mt-3 text-red-400 text-sm font-sans">Something went wrong — please try again.</p>
+              <p className="times-font mt-3 text-red-400 text-sm">Something went wrong — please try again.</p>
             )}
           </>
         )}
@@ -197,32 +197,22 @@ const MUSIC_PLATFORMS = [
   {
     label: "Apple Music",
     href: "https://music.apple.com/us/artist/sammy-tweedy/1523719927",
-    icon: FaApple,
-    color: "#fc3c44",
   },
   {
     label: "Spotify",
     href: "https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P",
-    icon: FaSpotify,
-    color: "#1DB954",
   },
   {
     label: "Bandcamp",
     href: "https://sammytweedy.bandcamp.com/",
-    icon: FaBandcamp,
-    color: "#1da0c3",
   },
   {
     label: "Instagram",
     href: "https://www.instagram.com/sammytweedy/",
-    icon: FaInstagram,
-    color: "#E4405F",
   },
   {
     label: "YouTube",
     href: "https://www.youtube.com/@sammytweedy",
-    icon: FaYoutube,
-    color: "#FF0000",
   },
 ];
 
@@ -233,19 +223,16 @@ const Releases = () => {
     <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
       <div className="container mx-auto px-6 md:px-12">
         {/* Platform links */}
-        <div className={`flex flex-wrap justify-center gap-5 md:gap-6 ${releases?.length || isLoading ? "mb-16" : ""}`}>
-          {MUSIC_PLATFORMS.map(({ label, href, icon: Icon, color }) => (
+        <div className={`flex flex-wrap justify-center gap-3 md:gap-4 ${releases?.length || isLoading ? "mb-16" : ""}`}>
+          {MUSIC_PLATFORMS.map(({ label, href }) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={label}
-              title={label}
-              style={{ "--brand": color } as React.CSSProperties}
-              className="platform-btn w-14 h-14 md:w-15 md:h-15"
+              className="times-font px-6 py-3 border border-white/80 text-white text-lg md:text-xl tracking-wide hover:bg-white hover:text-black transition-colors duration-150"
             >
-              <Icon size={26} aria-hidden="true" />
+              {label}
             </a>
           ))}
         </div>

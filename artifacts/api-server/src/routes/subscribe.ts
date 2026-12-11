@@ -28,14 +28,25 @@ router.post("/subscribe", async (req, res) => {
   };
 
   try {
-    const response = await connectors.proxy("brevo", "/contacts", {
-      method: "POST",
-      headers: {
-        accept: "application/json",
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
+    const apiKey = process.env.BREVO_API_KEY;
+    const response = apiKey
+      ? await fetch("https://api.brevo.com/v3/contacts", {
+          method: "POST",
+          headers: {
+            accept: "application/json",
+            "content-type": "application/json",
+            "api-key": apiKey,
+          },
+          body: JSON.stringify(payload),
+        })
+      : await connectors.proxy("brevo", "/contacts", {
+          method: "POST",
+          headers: {
+            accept: "application/json",
+            "content-type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
     if (response.status === 201 || response.status === 204) {
       res.json({ ok: true });
       return;

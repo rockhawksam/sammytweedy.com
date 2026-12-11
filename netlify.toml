@@ -1,0 +1,29 @@
+[build]
+  command = "pnpm --filter @workspace/sammy-tweedy run build"
+  publish = "artifacts/sammy-tweedy/dist/public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+  BASE_PATH = "/"
+  PORT = "3000"
+
+[[redirects]]
+  from = "/api/subscribe"
+  to = "/.netlify/functions/subscribe"
+  status = 200
+
+[[redirects]]
+  from = "/api/tour-dates"
+  to = "/.netlify/functions/tour-dates"
+  status = 200
+
+[[redirects]]
+  from = "/api/releases"
+  to = "/.netlify/functions/releases"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -197,22 +197,37 @@ const MUSIC_PLATFORMS = [
   {
     label: "Apple Music",
     href: "https://music.apple.com/us/artist/sammy-tweedy/1523719927",
+    color: "#ff0000",
+    position: "top-[4%] left-[4%] md:left-[6%] text-2xl sm:text-3xl md:text-4xl link-dance-a",
+    delay: "0s",
   },
   {
     label: "Spotify",
     href: "https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P",
+    color: "#00ff00",
+    position: "top-[10%] right-[4%] md:right-[7%] text-3xl sm:text-4xl md:text-5xl italic link-dance-b",
+    delay: "-0.4s",
   },
   {
     label: "Bandcamp",
     href: "https://sammytweedy.bandcamp.com/",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/sammytweedy/",
+    color: "#00ffff",
+    position: "top-[46%] left-[34%] md:left-[40%] text-2xl sm:text-3xl md:text-3xl link-dance-c",
+    delay: "-0.7s",
   },
   {
     label: "YouTube",
     href: "https://www.youtube.com/@sammytweedy",
+    color: "#ffff00",
+    position: "bottom-[6%] left-[6%] md:left-[10%] text-3xl sm:text-4xl md:text-5xl italic link-dance-b",
+    delay: "-0.9s",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/sammytweedy/",
+    color: "#ff00ff",
+    position: "bottom-[10%] right-[5%] md:right-[9%] text-2xl sm:text-3xl md:text-4xl link-dance-a",
+    delay: "-0.25s",
   },
 ];
 
@@ -220,17 +235,18 @@ const Releases = () => {
   const { data: releases, isLoading } = useListReleases();
 
   return (
-    <section id="releases" className="py-24 md:py-32 border-t border-white/5 bg-neutral-950">
+    <section id="releases" className="py-16 md:py-24">
       <div className="container mx-auto px-6 md:px-12">
         {/* Platform links */}
-        <div className={`flex flex-wrap justify-center gap-3 md:gap-4 ${releases?.length || isLoading ? "mb-16" : ""}`}>
-          {MUSIC_PLATFORMS.map(({ label, href }) => (
+        <div className={`relative max-w-4xl mx-auto h-[320px] sm:h-[360px] md:h-[400px] ${releases?.length || isLoading ? "mb-20" : ""}`}>
+          {MUSIC_PLATFORMS.map(({ label, href, color, position, delay }) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="times-font px-6 py-3 border border-white/80 text-white text-lg md:text-xl tracking-wide hover:bg-white hover:text-black transition-colors duration-150"
+              style={{ color, animationDelay: delay }}
+              className={`times-font absolute inline-block leading-none hover:underline underline-offset-4 ${position}`}
             >
               {label}
             </a>

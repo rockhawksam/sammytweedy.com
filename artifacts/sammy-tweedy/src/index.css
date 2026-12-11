@@ -168,6 +168,41 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+@keyframes dance-a {
+  0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+  33% { transform: translate(2px, -3px) rotate(1deg); }
+  66% { transform: translate(-2px, 2px) rotate(-1deg); }
+}
+
+@keyframes dance-b {
+  0%, 100% { transform: translate(0px, 0px) rotate(2deg); }
+  33% { transform: translate(-3px, 2px) rotate(-2deg); }
+  66% { transform: translate(2px, -2px) rotate(3deg); }
+}
+
+@keyframes dance-c {
+  0%, 100% { transform: translate(0px, 0px) rotate(1deg); }
+  50% { transform: translate(3px, 2px) rotate(-2.5deg); }
+}
+
+.link-dance-a {
+  animation: dance-a 1.45s steps(1, end) infinite;
+}
+
+.link-dance-b {
+  animation: dance-b 1.7s steps(1, end) infinite;
+}
+
+.link-dance-c {
+  animation: dance-c 1.25s steps(1, end) infinite;
+}
+
+.link-dance-a:hover,
+.link-dance-b:hover,
+.link-dance-c:hover {
+  animation-play-state: paused;
+}
+
 .rainbow-text {
   background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet, indigo, blue, green, yellow, orange, red);
   background-size: 200% auto;

@@ -1,6 +1,10 @@
 import { Router } from "express";
+import { ReplitConnectors } from "@replit/connectors-sdk";
 
 const router = Router();
+const connectors = new ReplitConnectors();
+
+const DEFAULT_BREVO_LIST_ID = 2;
 
 router.post("/subscribe", async (req, res) => {
   const { email } = req.body as { email?: string };
@@ -8,24 +12,29 @@ router.post("/subscribe", async (req, res) => {
     res.status(400).json({ error: "Valid email required" });
     return;
   }
-  const apiKey = process.env.BREVO_API_KEY;
-  if (!apiKey) {
-    req.log.error("BREVO_API_KEY not set");
-    res.status(500).json({ error: "Server misconfigured" });
-    return;
-  }
+
+  const parsedListId = process.env.BREVO_LIST_ID
+    ? Number.parseInt(process.env.BREVO_LIST_ID, 10)
+    : DEFAULT_BREVO_LIST_ID;
+  const listId =
+    Number.isInteger(parsedListId) && parsedListId > 0
+      ? parsedListId
+      : DEFAULT_BREVO_LIST_ID;
+
+  const payload = {
+    email,
+    updateEnabled: true,
+    listIds: [listId],
+  };
+
   try {
-    const response = await fetch("https://api.brevo.com/v3/contacts", {
+    const response = await connectors.proxy("brevo", "/contacts", {
       method: "POST",
       headers: {
-        "accept": "application/json",
+        accept: "application/json",
         "content-type": "application/json",
-        "api-key": apiKey,
       },
-      body: JSON.stringify({
-        email,
-        updateEnabled: true,
-      }),
+      body: JSON.stringify(payload),
     });
     if (response.status === 201 || response.status === 204) {
       res.json({ ok: true });

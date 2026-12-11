@@ -8,9 +8,6 @@ import {
 import { format } from "date-fns";
 import { ArrowRight, Music } from "lucide-react";
 import { FaSpotify, FaBandcamp, FaYoutube, FaApple, FaInstagram } from "react-icons/fa";
-import { CartProvider, useCart } from "../lib/cartContext";
-import { CartDrawer } from "../components/CartDrawer";
-import { ShopifyMerch } from "../components/ShopifyPrints";
 
 // ==========================================
 // PLACEHOLDER COMPONENTS
@@ -27,7 +24,6 @@ const ImagePlaceholder = () => (
 const NAV_LINKS = [
   { href: "#releases", label: "Links" },
   { href: "#tour", label: "Shows" },
-  { href: "#merch", label: "Merch" },
 ];
 
 const Navbar = ({ showLogo }: { showLogo: boolean }) => {
@@ -403,7 +399,7 @@ const Footer = () => {
 // ==========================================
 // MAIN PAGE
 // ==========================================
-function HomeInner() {
+export default function Home() {
   const heroTitleRef = useRef<HTMLHeadingElement>(null);
   const [heroVisible, setHeroVisible] = useState(true);
 
@@ -425,22 +421,12 @@ function HomeInner() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
       <Navbar showLogo={!heroVisible} />
-      <CartDrawer />
       <main>
         <Hero titleRef={heroTitleRef} />
         <Releases />
         <TourDates />
-        <ShopifyMerch />
       </main>
       <Footer />
     </div>
-  );
-}
-
-export default function Home() {
-  return (
-    <CartProvider>
-      <HomeInner />
-    </CartProvider>
   );
 }

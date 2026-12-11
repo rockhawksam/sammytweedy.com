@@ -132,51 +132,50 @@ const TourDates = () => {
   const { data: tourDates, isLoading } = useListTourDates();
 
   return (
-    <section id="tour" className="times-font py-20 md:py-28 border-t border-white/10">
-      <div className="container mx-auto px-6 md:px-12 max-w-xl">
-        <h2 className="text-2xl md:text-3xl font-normal tracking-tight text-neutral-100 text-center pb-4 border-b border-white/15">
+    <section id="tour" className="times-font py-24 md:py-32 border-t border-white/5">
+      <div className="container mx-auto px-6 md:px-12 max-w-2xl">
+        <h2
+          className="text-5xl md:text-6xl font-normal italic text-[#ff2b2b] text-center mb-10 tracking-tight"
+          style={{ textShadow: "3px 3px 0 #2962ff" }}
+        >
           Shows
         </h2>
 
         {isLoading ? (
-          <div className="divide-y divide-white/10">
+          <div className="space-y-6">
             {[1, 2, 3].map(i => (
-              <div key={i} className="py-5 flex items-center justify-between gap-4">
-                <div className="h-4 w-24 bg-white/10 animate-pulse" />
-                <div className="h-4 w-40 bg-white/10 animate-pulse" />
-                <div className="h-4 w-14 bg-white/10 animate-pulse" />
-              </div>
+              <div key={i} className="h-8 bg-white/10 animate-pulse" />
             ))}
           </div>
         ) : !tourDates?.length ? (
-          <p className="pt-8 text-center text-base italic text-neutral-400">
-            No upcoming shows announced.
+          <p className="text-center text-2xl md:text-3xl text-[#5c8aff]">
+            No shows announced yet.
           </p>
         ) : (
-          <ul className="divide-y divide-white/10">
+          <ul className="divide-y divide-[#2962ff]/40">
             {tourDates.map(date => (
               <li
                 key={date.id}
-                className="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6"
+                className="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6"
               >
-                <div className="text-sm text-neutral-400 tabular-nums shrink-0 sm:w-28">
+                <div className="text-xl md:text-2xl text-[#ff2b2b] shrink-0 sm:w-40">
                   {format(new Date(date.date), "MMM d, yyyy")}
                 </div>
-                <div className="flex-1 min-w-0">
-                  <span className="text-lg text-neutral-100">{date.venue}</span>
+                <div className="flex-1 min-w-0 text-xl md:text-2xl">
+                  <span className="text-white">{date.venue}</span>
                   {date.city && (
-                    <span className="text-base text-neutral-400"> — {date.city}</span>
+                    <span className="text-[#5c8aff]">, {date.city}</span>
                   )}
                 </div>
-                <div className="shrink-0 sm:text-right">
+                <div className="shrink-0 sm:text-right text-xl md:text-2xl">
                   {date.isSoldOut ? (
-                    <span className="text-sm italic text-neutral-500">Sold out</span>
+                    <span className="italic text-[#ff2b2b]/80">Sold out</span>
                   ) : date.ticketUrl ? (
                     <a
                       href={date.ticketUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-neutral-200 underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white transition-colors"
+                      className="text-[#5c8aff] underline underline-offset-4 hover:text-[#ff2b2b] transition-colors"
                     >
                       Tickets
                     </a>

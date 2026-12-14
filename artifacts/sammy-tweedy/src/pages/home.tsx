@@ -3,7 +3,12 @@ import { format } from "date-fns";
 import { ArrowRight } from "lucide-react";
 import { SHOWS } from "../data/shows";
 
-const BREVO_FORM_URL = (import.meta.env.VITE_BREVO_FORM_URL as string | undefined)?.trim() || "";
+const DEFAULT_BREVO_FORM_URL =
+  "https://f2d3b504.sibforms.com/serve/MUIFAJ-DUYJfLtd7RNP5MZ9C9ok9X8o7hTpk5Vnxul5dMH6QxjwEY-D9dmDljbnnzx4MOsuatt39Ptvlr6V3yhwm2x0w3qrgbVYghHmJdd3_w5vU4qRjvRLO5Qx6CjqCBYRCANDmmpVcmu1-Eyl7eUQWycUdhJghA2UGBHe88_HVjkvMUy0TZEU9SDTfYY9ouTdoia8-PWDjIZFbUg==";
+
+const BREVO_FORM_URL =
+  (import.meta.env.VITE_BREVO_FORM_URL as string | undefined)?.trim() ||
+  DEFAULT_BREVO_FORM_URL;
 
 // ==========================================
 // NAVIGATION

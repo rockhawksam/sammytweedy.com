@@ -11,5 +11,3 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: VITE_BREVO_FORM_URL
-        sync: false

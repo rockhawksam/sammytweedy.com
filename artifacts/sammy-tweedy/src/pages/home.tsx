@@ -268,12 +268,12 @@ const Footer = () => {
           style={{ filter: "drop-shadow(0 0 28px rgba(255,255,255,0.75)) drop-shadow(0 0 10px rgba(255,255,255,0.65)) drop-shadow(0 0 4px rgba(255,255,255,0.9))" }}
         >Sammy Tweedy</a>
         
-        <p className="times-font text-sm text-white inline-flex items-center gap-1.5 leading-none">
+        <p className="times-font text-sm text-white inline-flex items-baseline gap-1.5 leading-none">
           <span>© {new Date().getFullYear()}</span>
           <img
             src={sammyLogo}
             alt="Sammy Tweedy"
-            className="h-[18px] w-auto translate-y-[2.5px]"
+            className="h-[15px] w-auto translate-y-[3.5px]"
           />
         </p>
       </div>

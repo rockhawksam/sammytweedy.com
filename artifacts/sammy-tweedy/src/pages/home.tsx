@@ -91,8 +91,8 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
   return (
     <section id="home" className="min-h-screen flex items-center justify-center pt-24 pb-12 relative overflow-hidden">
       <div className="container mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center text-center max-w-4xl">
-        <h1 ref={titleRef} className="wordmark-font text-6xl md:text-8xl lg:text-9xl font-black italic rainbow-text mb-8 leading-tight">
-          Sammy Tweedy
+        <h1 ref={titleRef} className="wordmark-font text-7xl sm:text-6xl md:text-8xl lg:text-9xl font-black italic rainbow-text mb-8 leading-tight">
+          Sammy<br className="sm:hidden" />{" "}Tweedy
         </h1>
         
         {status === "success" ? (
@@ -115,7 +115,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="times-font text-base bg-[#0000ff] text-white font-normal border border-white rounded-none px-4 py-2.5 shadow-[2px_2px_0_#ffffff] hover:bg-[#0000d6] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-50"
+                className="times-font text-base bg-[#0000ff] text-white font-normal border border-white rounded-none px-4 py-2.5 hover:bg-[#0000d6] transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-50"
               >
                 {status === "loading" ? "..." : <>Get Updates <ArrowRight size={15} /></>}
               </button>

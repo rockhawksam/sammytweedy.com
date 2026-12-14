@@ -265,7 +265,7 @@ const Footer = () => {
         <a
           href="#home"
           aria-label="Sammy Tweedy — back to top"
-          className="mb-6 hover:opacity-80 transition-opacity"
+          className="mb-3 hover:opacity-80 transition-opacity"
         >
           <img
             src={sammyStackedLogo}
@@ -274,7 +274,7 @@ const Footer = () => {
           />
         </a>
 
-        <p className="times-font text-sm text-white">
+        <p className="times-font text-base text-white -translate-x-1.5">
           © {new Date().getFullYear()}
         </p>
       </div>

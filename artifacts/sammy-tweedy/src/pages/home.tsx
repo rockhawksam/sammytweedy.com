@@ -1,22 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link } from "wouter";
-import {
-  useListTourDates,
-  useListReleases,
-  useListPlugins,
-} from "@workspace/api-client-react";
 import { format } from "date-fns";
-import { ArrowRight, Music } from "lucide-react";
-import { FaSpotify, FaBandcamp } from "react-icons/fa";
+import { ArrowRight } from "lucide-react";
+import { SHOWS } from "../data/shows";
 
-// ==========================================
-// PLACEHOLDER COMPONENTS
-// ==========================================
-const ImagePlaceholder = () => (
-  <div className="w-full h-full bg-gradient-to-br from-neutral-800 to-neutral-900 flex items-center justify-center border border-white/5">
-    <div className="w-12 h-12 rounded-full bg-white/5 blur-xl"></div>
-  </div>
-);
+const BREVO_FORM_URL = (import.meta.env.VITE_BREVO_FORM_URL as string | undefined)?.trim() || "";
 
 // ==========================================
 // NAVIGATION
@@ -64,6 +51,21 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
     e.preventDefault();
     setStatus("loading");
     try {
+      if (BREVO_FORM_URL) {
+        const formData = new FormData();
+        formData.append("EMAIL", email.trim());
+        formData.append("email_address_check", "");
+        formData.append("locale", "en");
+        await fetch(BREVO_FORM_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        });
+        setStatus("success");
+        setEmail("");
+        return;
+      }
+
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -129,8 +131,6 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
 // TOUR DATES
 // ==========================================
 const TourDates = () => {
-  const { data: tourDates, isLoading } = useListTourDates();
-
   return (
     <section id="tour" className="times-font py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-2xl">
@@ -141,25 +141,19 @@ const TourDates = () => {
           Shows
         </h2>
 
-        {isLoading ? (
-          <div className="space-y-6">
-            {[1, 2, 3].map(i => (
-              <div key={i} className="h-8 bg-white/10 animate-pulse" />
-            ))}
-          </div>
-        ) : !tourDates?.length ? (
+        {!SHOWS.length ? (
           <p className="text-center text-2xl md:text-3xl text-[#5c8aff]">
             No shows announced yet.
           </p>
         ) : (
           <ul className="divide-y divide-[#2962ff]/40">
-            {tourDates.map(date => (
+            {SHOWS.map(date => (
               <li
                 key={date.id}
                 className="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6"
               >
                 <div className="text-xl md:text-2xl text-[#ff2b2b] shrink-0 sm:w-40">
-                  {format(new Date(date.date), "MMM d, yyyy")}
+                  {format(new Date(`${date.date}T00:00:00`), "MMM d, yyyy")}
                 </div>
                 <div className="flex-1 min-w-0 text-xl md:text-2xl">
                   <span className="text-white">{date.venue}</span>
@@ -232,13 +226,11 @@ const MUSIC_PLATFORMS = [
 ];
 
 const Releases = () => {
-  const { data: releases, isLoading } = useListReleases();
-
   return (
     <section id="releases" className="py-16 md:py-24">
       <div className="container mx-auto px-6 md:px-12">
         {/* Platform links */}
-        <div className={`relative max-w-4xl mx-auto h-[320px] sm:h-[360px] md:h-[400px] ${releases?.length || isLoading ? "mb-20" : ""}`}>
+        <div className="relative max-w-4xl mx-auto h-[320px] sm:h-[360px] md:h-[400px]">
           {MUSIC_PLATFORMS.map(({ label, href, color, position, delay }) => (
             <a
               key={label}
@@ -252,128 +244,6 @@ const Releases = () => {
             </a>
           ))}
         </div>
-        
-        {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {[1, 2, 3, 4].map(i => (
-              <div key={i} className="aspect-square bg-white/5 rounded-2xl animate-pulse"></div>
-            ))}
-          </div>
-        ) : !releases?.length ? null : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {releases.map(release => (
-              <div key={release.id} className="group cursor-pointer">
-                <div className="aspect-square rounded-2xl overflow-hidden mb-6 relative border border-white/10">
-                  {release.coverImageUrl ? (
-                    <img 
-                      src={release.coverImageUrl} 
-                      alt={release.title} 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  ) : (
-                    <ImagePlaceholder />
-                  )}
-                  
-                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
-                    {release.spotifyUrl && (
-                      <a href={release.spotifyUrl} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
-                        <FaSpotify size={20} />
-                      </a>
-                    )}
-                    {release.appleMusicUrl && (
-                      <a href={release.appleMusicUrl} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
-                        <Music size={20} />
-                      </a>
-                    )}
-                    {release.bandcampUrl && (
-                      <a href={release.bandcampUrl} target="_blank" rel="noreferrer" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
-                        <FaBandcamp size={20} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs uppercase tracking-widest text-primary/60 font-bold">{release.type}</span>
-                  <span className="text-xs text-neutral-500">{format(new Date(release.releaseDate), "yyyy")}</span>
-                </div>
-                <h3 className="text-lg font-bold font-serif mb-1">{release.title}</h3>
-                {release.description && <p className="text-sm text-neutral-400 line-clamp-2">{release.description}</p>}
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
-  );
-};
-
-// ==========================================
-// PLUGINS
-// ==========================================
-const Plugins = () => {
-  const { data: plugins, isLoading } = useListPlugins();
-
-  return (
-    <section id="plugins" className="py-24 md:py-32 border-t border-white/5">
-      <div className="container mx-auto px-6 md:px-12 max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-serif font-bold mb-12">Music Toys</h2>
-        
-        {isLoading ? (
-          <div className="space-y-6">
-            {[1, 2].map(i => (
-              <div key={i} className="h-64 bg-white/5 rounded-2xl animate-pulse"></div>
-            ))}
-          </div>
-        ) : !plugins?.length ? (
-          <p className="text-neutral-500 italic">No plugins available right now.</p>
-        ) : (
-          <div className="grid grid-cols-1 gap-8">
-            {plugins.map(plugin => (
-              <div key={plugin.id} className="flex flex-col md:flex-row gap-8 p-8 rounded-3xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-colors">
-                <div className="w-full md:w-1/3 aspect-video md:aspect-square rounded-xl overflow-hidden border border-white/5">
-                  {plugin.imageUrl ? (
-                    <img src={plugin.imageUrl} alt={plugin.name} className="w-full h-full object-cover" />
-                  ) : (
-                    <ImagePlaceholder />
-                  )}
-                </div>
-                <div className="w-full md:w-2/3 flex flex-col justify-center">
-                  <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-2xl font-bold font-serif">{plugin.name}</h3>
-                    {plugin.price !== null && plugin.price !== undefined && (
-                      <span className="text-xl font-medium text-primary/80">${plugin.price}</span>
-                    )}
-                  </div>
-                  {plugin.description && (
-                    <p className="text-neutral-400 mb-8 leading-relaxed max-w-2xl">{plugin.description}</p>
-                  )}
-                  <div className="flex flex-wrap gap-4 mt-auto">
-                    {plugin.buyUrl && (
-                      <a 
-                        href={plugin.buyUrl} 
-                        target="_blank" 
-                        rel="noreferrer"
-                        className="px-8 py-3 bg-white text-black font-semibold rounded-full hover:bg-neutral-200 transition-colors"
-                      >
-                        Buy Now
-                      </a>
-                    )}
-                    {plugin.demoUrl && (
-                      <a 
-                        href={plugin.demoUrl} 
-                        target="_blank" 
-                        rel="noreferrer"
-                        className="px-8 py-3 border border-white/20 rounded-full font-medium hover:bg-white/10 transition-colors"
-                      >
-                        Download Demo
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );

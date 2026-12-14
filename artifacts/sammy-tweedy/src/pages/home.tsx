@@ -194,56 +194,36 @@ const MUSIC_PLATFORMS = [
   {
     label: "Apple Music",
     href: "https://music.apple.com/us/artist/sammy-tweedy/1523719927",
-    bg: "#eb3f25",
-    text: "#fdf8f5",
-    dot: "#f7b2df",
-    border: "#fdf8f5",
-    shadow: "4px 4px 0 #84b8eb",
-    position: "top-[4%] left-[4%] md:left-[6%] text-base sm:text-lg md:text-xl link-dance-a",
+    color: "#eb3f25",
+    position: "top-[4%] left-[4%] md:left-[6%] text-2xl sm:text-3xl md:text-4xl link-dance-a",
     delay: "0s",
   },
   {
     label: "Spotify",
     href: "https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P",
-    bg: "#84b8eb",
-    text: "#111622",
-    dot: "#eb3f25",
-    border: "#fdf8f5",
-    shadow: "4px 4px 0 #f7b2df",
-    position: "top-[10%] right-[4%] md:right-[7%] text-lg sm:text-xl md:text-2xl link-dance-b",
+    color: "#84b8eb",
+    position: "top-[10%] right-[4%] md:right-[7%] text-3xl sm:text-4xl md:text-5xl italic link-dance-b",
     delay: "-0.4s",
   },
   {
     label: "Bandcamp",
     href: "https://sammytweedy.bandcamp.com/",
-    bg: "#f5b8e1",
-    text: "#111622",
-    dot: "#f59d62",
-    border: "#fdf8f5",
-    shadow: "4px 4px 0 #eb3f25",
-    position: "top-[46%] left-[30%] md:left-[38%] text-base sm:text-lg md:text-xl link-dance-c",
+    color: "#f5b8e1",
+    position: "top-[46%] left-[34%] md:left-[40%] text-2xl sm:text-3xl md:text-3xl link-dance-c",
     delay: "-0.7s",
   },
   {
     label: "YouTube",
     href: "https://www.youtube.com/@sammytweedy",
-    bg: "#f7b074",
-    text: "#111622",
-    dot: "#84b8eb",
-    border: "#fdf8f5",
-    shadow: "4px 4px 0 #c9a5e6",
-    position: "bottom-[6%] left-[6%] md:left-[10%] text-lg sm:text-xl md:text-2xl link-dance-b",
+    color: "#f7b074",
+    position: "bottom-[6%] left-[6%] md:left-[10%] text-3xl sm:text-4xl md:text-5xl italic link-dance-b",
     delay: "-0.9s",
   },
   {
     label: "Instagram",
     href: "https://www.instagram.com/sammytweedy/",
-    bg: "#c9a5e6",
-    text: "#111622",
-    dot: "#f5b8e1",
-    border: "#fdf8f5",
-    shadow: "4px 4px 0 #fdf8f5",
-    position: "bottom-[10%] right-[5%] md:right-[9%] text-base sm:text-lg md:text-xl link-dance-a",
+    color: "#c9a5e6",
+    position: "bottom-[10%] right-[5%] md:right-[9%] text-2xl sm:text-3xl md:text-4xl link-dance-a",
     delay: "-0.25s",
   },
 ];
@@ -254,27 +234,16 @@ const Releases = () => {
       <div className="container mx-auto px-6 md:px-12">
         {/* Platform links */}
         <div className="relative max-w-4xl mx-auto h-[320px] sm:h-[360px] md:h-[400px]">
-          {MUSIC_PLATFORMS.map(({ label, href, bg, text, dot, border, shadow, position, delay }) => (
+          {MUSIC_PLATFORMS.map(({ label, href, color, position, delay }) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                backgroundColor: bg,
-                color: text,
-                borderColor: border,
-                boxShadow: shadow,
-                animationDelay: delay,
-              }}
-              className={`cta-badge font-sans font-extrabold uppercase tracking-[0.1em] absolute inline-flex items-center gap-2.5 leading-none px-4 py-2.5 sm:px-5 sm:py-3 rounded-md border-2 hover:brightness-105 transition-all ${position}`}
+              style={{ color, animationDelay: delay }}
+              className={`times-font absolute inline-block leading-none hover:underline underline-offset-4 ${position}`}
             >
-              <span
-                className="relative z-10 w-2.5 h-2.5 rounded-full shrink-0 border border-black/25"
-                style={{ backgroundColor: dot }}
-                aria-hidden="true"
-              />
-              <span className="relative z-10">{label}</span>
+              {label}
             </a>
           ))}
         </div>

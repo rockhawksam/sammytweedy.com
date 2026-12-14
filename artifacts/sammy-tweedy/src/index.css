@@ -168,6 +168,13 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+.trees-bg {
+  background-color: #000000;
+  background-image: url("./assets/trees-tile.png");
+  background-repeat: repeat;
+  background-size: 209px 189px;
+}
+
 .lounge-bg {
   background-color: #000000;
   background-image: url("./assets/lounge-ax-tile.png");

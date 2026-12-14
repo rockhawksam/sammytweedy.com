@@ -135,7 +135,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
 // ==========================================
 const TourDates = () => {
   return (
-    <section id="tour" className="times-font py-24 md:py-32">
+    <section id="tour" className="times-font pt-24 md:pt-32 pb-10 md:pb-12">
       <div className="container mx-auto px-6 md:px-12 max-w-2xl text-center">
         <h2
           className="text-5xl md:text-6xl font-normal text-[#ff4500] text-center mb-10 tracking-tight"
@@ -257,24 +257,26 @@ const Releases = () => {
 // ==========================================
 const Footer = () => {
   return (
-    <footer className="py-20 text-center flex flex-col items-center">
+    <footer className="pt-4 pb-16 text-center flex flex-col items-center">
       <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
-        <div className="bg-black border border-white px-10 py-6 flex flex-col items-center">
-          <a
-            href="#home"
-            aria-label="Sammy Tweedy — back to top"
-            className="mb-3 hover:opacity-80 transition-opacity"
-          >
-            <img
-              src={sammyStackedLogo}
-              alt="Sammy Tweedy"
-              className="h-16 md:h-20 w-auto"
-            />
-          </a>
+        <div className="lounge-bg border border-white w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+          <div className="bg-black border border-white px-8 py-5 flex flex-col items-center">
+            <a
+              href="#home"
+              aria-label="Sammy Tweedy — back to top"
+              className="mb-3 hover:opacity-80 transition-opacity"
+            >
+              <img
+                src={sammyStackedLogo}
+                alt="Sammy Tweedy"
+                className="h-16 md:h-20 w-auto"
+              />
+            </a>
 
-          <p className="times-font text-base text-white -translate-x-1.5">
-            © {new Date().getFullYear()}
-          </p>
+            <p className="times-font text-base text-white -translate-x-1.5">
+              © {new Date().getFullYear()}
+            </p>
+          </div>
         </div>
       </div>
     </footer>
@@ -304,7 +306,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="lounge-bg min-h-screen text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
+    <div className="trees-bg min-h-screen text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
       <Navbar showLogo={!heroVisible} />
       <main>
         <Hero titleRef={heroTitleRef} />

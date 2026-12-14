@@ -27,7 +27,7 @@ const Navbar = ({ showLogo }: { showLogo: boolean }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         showLogo && scrolled
-          ? "bg-background/90 backdrop-blur-md border-b border-white/5 py-4"
+          ? "bg-black border-b border-white py-3"
           : "bg-transparent py-6 pointer-events-none"
       }`}
     >
@@ -90,16 +90,13 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center pt-24 pb-12 relative overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-white/5 rounded-full blur-[120px] pointer-events-none opacity-50"></div>
-      
       <div className="container mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center text-center max-w-4xl">
         <h1 ref={titleRef} className="wordmark-font text-6xl md:text-8xl lg:text-9xl font-black italic rainbow-text mb-8 leading-tight">
           Sammy Tweedy
         </h1>
         
         {status === "success" ? (
-          <p className="times-font text-neutral-300 text-lg">You're subscribed.</p>
+          <p className="times-font bg-black border border-white px-6 py-3 text-white text-lg">You're subscribed.</p>
         ) : (
           <>
             <form
@@ -113,7 +110,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
                 placeholder="Email address"
                 required
                 disabled={status === "loading"}
-                className="times-font text-base flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all disabled:opacity-50"
+                className="times-font text-base flex-1 bg-black border border-white/40 rounded-full px-6 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white transition-all disabled:opacity-50"
               />
               <button
                 type="submit"
@@ -124,7 +121,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
               </button>
             </form>
             {status === "error" && (
-              <p className="times-font mt-3 text-red-400 text-sm">Something went wrong — please try again.</p>
+              <p className="times-font mt-3 bg-black border border-red-400 px-4 py-1.5 text-red-400 text-sm">Something went wrong — please try again.</p>
             )}
           </>
         )}
@@ -138,27 +135,27 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
 // ==========================================
 const TourDates = () => {
   return (
-    <section id="tour" className="times-font py-24 md:py-32 border-t border-white/5">
-      <div className="container mx-auto px-6 md:px-12 max-w-2xl">
+    <section id="tour" className="times-font py-24 md:py-32">
+      <div className="container mx-auto px-6 md:px-12 max-w-2xl text-center">
         <h2
-          className="text-5xl md:text-6xl font-normal text-[#ff2b2b] text-center mb-10 tracking-tight"
-          style={{ textShadow: "3px 3px 0 #0000ff" }}
+          className="text-5xl md:text-6xl font-normal text-[#ff4500] text-center mb-10 tracking-tight"
+          style={{ textShadow: "6px 5px 0 #0000ff" }}
         >
           Shows
         </h2>
 
         {!SHOWS.length ? (
-          <p className="text-center text-2xl md:text-3xl text-[#0000ff]">
+          <p className="inline-block bg-black border border-white px-7 py-3.5 text-center text-2xl md:text-3xl text-[#0000ff]">
             No shows announced yet.
           </p>
         ) : (
-          <ul className="divide-y divide-[#0000ff]/50">
+          <ul className="bg-black border border-white divide-y divide-white/25 text-left px-6">
             {SHOWS.map(date => (
               <li
                 key={date.id}
-                className="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6"
+                className="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6"
               >
-                <div className="text-xl md:text-2xl text-[#ff2b2b] shrink-0 sm:w-40">
+                <div className="text-xl md:text-2xl text-[#ff4500] shrink-0 sm:w-40">
                   {format(new Date(`${date.date}T00:00:00`), "MMM d, yyyy")}
                 </div>
                 <div className="flex-1 min-w-0 text-xl md:text-2xl">
@@ -169,13 +166,13 @@ const TourDates = () => {
                 </div>
                 <div className="shrink-0 sm:text-right text-xl md:text-2xl">
                   {date.isSoldOut ? (
-                    <span className="italic text-[#ff2b2b]/80">Sold out</span>
+                    <span className="italic text-[#ff4500]/80">Sold out</span>
                   ) : date.ticketUrl ? (
                     <a
                       href={date.ticketUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#0000ff] underline underline-offset-4 hover:text-[#ff2b2b] transition-colors"
+                      className="text-[#0000ff] underline underline-offset-4 hover:text-[#ff4500] transition-colors"
                     >
                       Tickets
                     </a>
@@ -291,23 +288,25 @@ const Releases = () => {
 // ==========================================
 const Footer = () => {
   return (
-    <footer className="py-24 border-t border-white/10 bg-black text-center flex flex-col items-center">
+    <footer className="py-20 text-center flex flex-col items-center">
       <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
-        <a
-          href="#home"
-          aria-label="Sammy Tweedy — back to top"
-          className="mb-3 hover:opacity-80 transition-opacity"
-        >
-          <img
-            src={sammyStackedLogo}
-            alt="Sammy Tweedy"
-            className="h-16 md:h-20 w-auto"
-          />
-        </a>
+        <div className="bg-black border border-white px-10 py-6 flex flex-col items-center">
+          <a
+            href="#home"
+            aria-label="Sammy Tweedy — back to top"
+            className="mb-3 hover:opacity-80 transition-opacity"
+          >
+            <img
+              src={sammyStackedLogo}
+              alt="Sammy Tweedy"
+              className="h-16 md:h-20 w-auto"
+            />
+          </a>
 
-        <p className="times-font text-base text-white -translate-x-1.5">
-          © {new Date().getFullYear()}
-        </p>
+          <p className="times-font text-base text-white -translate-x-1.5">
+            © {new Date().getFullYear()}
+          </p>
+        </div>
       </div>
     </footer>
   );
@@ -336,7 +335,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
+    <div className="lounge-bg min-h-screen text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
       <Navbar showLogo={!heroVisible} />
       <main>
         <Hero titleRef={heroTitleRef} />

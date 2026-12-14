@@ -101,7 +101,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
           <>
             <form
               onSubmit={handleSubmit}
-              className="w-full max-w-md flex flex-col sm:flex-row gap-3"
+              className="w-full max-w-sm flex flex-row items-stretch gap-2"
             >
               <input
                 type="email"
@@ -110,14 +110,14 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
                 placeholder="Email address"
                 required
                 disabled={status === "loading"}
-                className="times-font text-base flex-1 bg-black border border-white/40 rounded-full px-6 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white transition-all disabled:opacity-50"
+                className="times-font text-base min-w-0 flex-1 bg-black border border-white rounded-none px-3.5 py-2.5 text-white placeholder:text-neutral-400 focus:outline-none focus:bg-neutral-950 transition-colors disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="times-font text-base bg-[#0000ff] text-white font-normal rounded-full px-8 py-4 hover:bg-[#0000cc] transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 disabled:opacity-50"
+                className="times-font text-base bg-[#0000ff] text-white font-normal border border-white rounded-none px-4 py-2.5 shadow-[2px_2px_0_#ffffff] hover:bg-[#0000d6] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 disabled:opacity-50"
               >
-                {status === "loading" ? "..." : <>Get Updates <ArrowRight size={16} /></>}
+                {status === "loading" ? "..." : <>Get Updates <ArrowRight size={15} /></>}
               </button>
             </form>
             {status === "error" && (

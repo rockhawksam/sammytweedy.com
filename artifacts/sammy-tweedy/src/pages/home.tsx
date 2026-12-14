@@ -118,7 +118,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="times-font blue-grain-btn text-base w-full text-white font-normal tracking-wide rounded-none px-6 py-3.5 flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-50"
+                className="times-font blue-grain-btn text-base w-1/2 self-center text-white font-normal tracking-wide rounded-none px-4 py-3 flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-50"
               >
                 <span className="relative z-10 inline-flex items-center gap-2">
                   {status === "loading" ? "..." : <>Get Updates <ArrowRight size={15} /></>}

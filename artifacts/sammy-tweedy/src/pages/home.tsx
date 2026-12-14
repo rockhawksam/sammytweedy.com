@@ -113,7 +113,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
                 placeholder="Email address"
                 required
                 disabled={status === "loading"}
-                className="times-font text-base w-full bg-white/[0.04] border border-white/20 rounded-none px-4 py-3.5 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/50 transition-colors disabled:opacity-50"
+                className="times-font text-base w-full bg-white/[0.04] border border-white rounded-none px-4 py-3.5 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white transition-colors disabled:opacity-50"
               />
               <button
                 type="submit"
@@ -275,7 +275,7 @@ const Footer = () => {
           <img
             src={sammyLogo}
             alt="Sammy Tweedy"
-            className="h-[13px] w-auto translate-y-[1px]"
+            className="h-[18px] w-auto translate-y-[2.5px]"
           />
         </p>
       </div>

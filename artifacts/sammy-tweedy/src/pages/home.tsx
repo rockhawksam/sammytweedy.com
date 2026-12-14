@@ -104,7 +104,7 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
           <>
             <form
               onSubmit={handleSubmit}
-              className="w-full max-w-sm flex flex-col gap-3"
+              className="w-full max-w-md flex flex-col sm:flex-row gap-3"
             >
               <input
                 type="email"
@@ -113,16 +113,14 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
                 placeholder="Email address"
                 required
                 disabled={status === "loading"}
-                className="times-font text-base w-full bg-white/[0.04] border border-white rounded-none px-4 py-3.5 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white transition-colors disabled:opacity-50"
+                className="times-font flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="times-font blue-grain-btn text-base w-1/2 self-center text-white font-normal tracking-wide rounded-none px-4 py-3 flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-50"
+                className="times-font bg-white text-black font-normal text-lg rounded-full px-8 py-4 hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 disabled:opacity-50"
               >
-                <span className="relative z-10 inline-flex items-center gap-2">
-                  {status === "loading" ? "..." : <>Get Updates <ArrowRight size={15} /></>}
-                </span>
+                {status === "loading" ? "..." : <>Get Updates <ArrowRight size={18} /></>}
               </button>
             </form>
             {status === "error" && (

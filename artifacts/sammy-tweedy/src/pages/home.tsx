@@ -141,18 +141,18 @@ const TourDates = () => {
     <section id="tour" className="times-font py-24 md:py-32 border-t border-white/5">
       <div className="container mx-auto px-6 md:px-12 max-w-2xl">
         <h2
-          className="text-5xl md:text-6xl font-normal italic text-[#ff2b2b] text-center mb-10 tracking-tight"
-          style={{ textShadow: "3px 3px 0 #2962ff" }}
+          className="text-5xl md:text-6xl font-normal text-[#ff2b2b] text-center mb-10 tracking-tight"
+          style={{ textShadow: "3px 3px 0 #0000ff" }}
         >
           Shows
         </h2>
 
         {!SHOWS.length ? (
-          <p className="text-center text-2xl md:text-3xl text-[#5c8aff]">
+          <p className="text-center text-2xl md:text-3xl text-[#0000ff]">
             No shows announced yet.
           </p>
         ) : (
-          <ul className="divide-y divide-[#2962ff]/40">
+          <ul className="divide-y divide-[#0000ff]/50">
             {SHOWS.map(date => (
               <li
                 key={date.id}
@@ -164,7 +164,7 @@ const TourDates = () => {
                 <div className="flex-1 min-w-0 text-xl md:text-2xl">
                   <span className="text-white">{date.venue}</span>
                   {date.city && (
-                    <span className="text-[#5c8aff]">, {date.city}</span>
+                    <span className="text-[#0000ff]">, {date.city}</span>
                   )}
                 </div>
                 <div className="shrink-0 sm:text-right text-xl md:text-2xl">
@@ -175,7 +175,7 @@ const TourDates = () => {
                       href={date.ticketUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#5c8aff] underline underline-offset-4 hover:text-[#ff2b2b] transition-colors"
+                      className="text-[#0000ff] underline underline-offset-4 hover:text-[#ff2b2b] transition-colors"
                     >
                       Tickets
                     </a>
@@ -197,36 +197,46 @@ const MUSIC_PLATFORMS = [
   {
     label: "Apple Music",
     href: "https://music.apple.com/us/artist/sammy-tweedy/1523719927",
-    color: "#ff0000",
-    position: "top-[4%] left-[4%] md:left-[6%] text-2xl sm:text-3xl md:text-4xl link-dance-a",
+    bg: "#d62828",
+    text: "#ffffff",
+    shadow: "4px 4px 0 #0000ff",
+    position: "top-[4%] left-[4%] md:left-[6%] text-base sm:text-lg md:text-xl link-dance-a",
     delay: "0s",
   },
   {
     label: "Spotify",
     href: "https://open.spotify.com/artist/5OeKmwSVY8Ccvuxt4R1d0P",
-    color: "#00ff00",
-    position: "top-[10%] right-[4%] md:right-[7%] text-3xl sm:text-4xl md:text-5xl italic link-dance-b",
+    bg: "#0000ff",
+    text: "#ffffff",
+    shadow: "4px 4px 0 #d62828",
+    position: "top-[10%] right-[4%] md:right-[7%] text-lg sm:text-xl md:text-2xl link-dance-b",
     delay: "-0.4s",
   },
   {
     label: "Bandcamp",
     href: "https://sammytweedy.bandcamp.com/",
-    color: "#00ffff",
-    position: "top-[46%] left-[34%] md:left-[40%] text-2xl sm:text-3xl md:text-3xl link-dance-c",
+    bg: "#ffffff",
+    text: "#0f2557",
+    shadow: "4px 4px 0 #0000ff",
+    position: "top-[46%] left-[32%] md:left-[39%] text-base sm:text-lg md:text-xl link-dance-c",
     delay: "-0.7s",
   },
   {
     label: "YouTube",
     href: "https://www.youtube.com/@sammytweedy",
-    color: "#ffff00",
-    position: "bottom-[6%] left-[6%] md:left-[10%] text-3xl sm:text-4xl md:text-5xl italic link-dance-b",
+    bg: "#2b7de9",
+    text: "#ffffff",
+    shadow: "4px 4px 0 #ffffff",
+    position: "bottom-[6%] left-[6%] md:left-[10%] text-lg sm:text-xl md:text-2xl link-dance-b",
     delay: "-0.9s",
   },
   {
     label: "Instagram",
     href: "https://www.instagram.com/sammytweedy/",
-    color: "#ff00ff",
-    position: "bottom-[10%] right-[5%] md:right-[9%] text-2xl sm:text-3xl md:text-4xl link-dance-a",
+    bg: "#0f2557",
+    text: "#ffffff",
+    shadow: "4px 4px 0 #d62828",
+    position: "bottom-[10%] right-[5%] md:right-[9%] text-base sm:text-lg md:text-xl link-dance-a",
     delay: "-0.25s",
   },
 ];
@@ -237,14 +247,19 @@ const Releases = () => {
       <div className="container mx-auto px-6 md:px-12">
         {/* Platform links */}
         <div className="relative max-w-4xl mx-auto h-[320px] sm:h-[360px] md:h-[400px]">
-          {MUSIC_PLATFORMS.map(({ label, href, color, position, delay }) => (
+          {MUSIC_PLATFORMS.map(({ label, href, bg, text, shadow, position, delay }) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color, animationDelay: delay }}
-              className={`times-font absolute inline-block leading-none hover:underline underline-offset-4 ${position}`}
+              style={{
+                backgroundColor: bg,
+                color: text,
+                boxShadow: shadow,
+                animationDelay: delay,
+              }}
+              className={`font-sans font-extrabold uppercase tracking-[0.12em] absolute inline-block leading-none px-5 py-3 border-2 border-white/90 hover:brightness-110 transition-all ${position}`}
             >
               {label}
             </a>

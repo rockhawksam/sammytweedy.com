@@ -113,14 +113,14 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
                 placeholder="Email address"
                 required
                 disabled={status === "loading"}
-                className="times-font flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all disabled:opacity-50"
+                className="times-font text-base flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="times-font bg-white text-black font-normal text-lg rounded-full px-8 py-4 hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 disabled:opacity-50"
+                className="times-font text-base bg-[#0000ff] text-white font-normal rounded-full px-8 py-4 hover:bg-[#0000cc] transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 disabled:opacity-50"
               >
-                {status === "loading" ? "..." : <>Get Updates <ArrowRight size={18} /></>}
+                {status === "loading" ? "..." : <>Get Updates <ArrowRight size={16} /></>}
               </button>
             </form>
             {status === "error" && (

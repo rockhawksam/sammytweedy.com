@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { format } from "date-fns";
 import { ArrowRight } from "lucide-react";
 import { SHOWS } from "../data/shows";
-import sammyLogo from "../assets/sammy-tweedy-logo.png";
+import sammyStackedLogo from "../assets/sammy-tweedy-stacked.png";
 
 const DEFAULT_BREVO_FORM_URL =
   "https://f2d3b504.sibforms.com/serve/MUIFAJ-DUYJfLtd7RNP5MZ9C9ok9X8o7hTpk5Vnxul5dMH6QxjwEY-D9dmDljbnnzx4MOsuatt39Ptvlr6V3yhwm2x0w3qrgbVYghHmJdd3_w5vU4qRjvRLO5Qx6CjqCBYRCANDmmpVcmu1-Eyl7eUQWycUdhJghA2UGBHe88_HVjkvMUy0TZEU9SDTfYY9ouTdoia8-PWDjIZFbUg==";
@@ -264,17 +264,18 @@ const Footer = () => {
       <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
         <a
           href="#home"
-          className="wordmark-font text-3xl italic font-black rainbow-text-reverse mb-8 hover:opacity-80 transition-opacity"
-          style={{ filter: "drop-shadow(0 0 28px rgba(255,255,255,0.75)) drop-shadow(0 0 10px rgba(255,255,255,0.65)) drop-shadow(0 0 4px rgba(255,255,255,0.9))" }}
-        >Sammy Tweedy</a>
-        
-        <p className="times-font text-sm text-white inline-flex items-baseline gap-1.5 leading-none">
-          <span>© {new Date().getFullYear()}</span>
+          aria-label="Sammy Tweedy — back to top"
+          className="mb-6 hover:opacity-80 transition-opacity"
+        >
           <img
-            src={sammyLogo}
+            src={sammyStackedLogo}
             alt="Sammy Tweedy"
-            className="h-[15px] w-auto translate-y-[3.5px]"
+            className="h-16 md:h-20 w-auto"
           />
+        </a>
+
+        <p className="times-font text-sm text-white">
+          © {new Date().getFullYear()}
         </p>
       </div>
     </footer>

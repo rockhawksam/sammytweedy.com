@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { format } from "date-fns";
 import { ArrowRight } from "lucide-react";
 import { SHOWS } from "../data/shows";
+import sammyLogo from "../assets/sammy-tweedy-logo.png";
 
 const DEFAULT_BREVO_FORM_URL =
   "https://f2d3b504.sibforms.com/serve/MUIFAJ-DUYJfLtd7RNP5MZ9C9ok9X8o7hTpk5Vnxul5dMH6QxjwEY-D9dmDljbnnzx4MOsuatt39Ptvlr6V3yhwm2x0w3qrgbVYghHmJdd3_w5vU4qRjvRLO5Qx6CjqCBYRCANDmmpVcmu1-Eyl7eUQWycUdhJghA2UGBHe88_HVjkvMUy0TZEU9SDTfYY9ouTdoia8-PWDjIZFbUg==";
@@ -112,14 +113,14 @@ const Hero = ({ titleRef }: { titleRef: React.RefObject<HTMLHeadingElement | nul
                 placeholder="Email address"
                 required
                 disabled={status === "loading"}
-                className="times-font flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/30 transition-all disabled:opacity-50"
+                className="times-font text-base flex-1 bg-white/5 border border-white/15 rounded-none px-5 py-3.5 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/30 transition-all disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={status === "loading"}
-                className="times-font bg-white text-black font-normal text-lg rounded-full px-8 py-4 hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 disabled:opacity-50"
+                className="times-font text-base bg-[#0000ff] text-white font-normal rounded-none px-7 py-3.5 hover:bg-[#0000cc] transition-colors flex items-center justify-center gap-2 whitespace-nowrap shrink-0 disabled:opacity-50"
               >
-                {status === "loading" ? "..." : <>Get Updates <ArrowRight size={18} /></>}
+                {status === "loading" ? "..." : <>Get Updates <ArrowRight size={16} /></>}
               </button>
             </form>
             {status === "error" && (
@@ -267,8 +268,13 @@ const Footer = () => {
           style={{ filter: "drop-shadow(0 0 28px rgba(255,255,255,0.75)) drop-shadow(0 0 10px rgba(255,255,255,0.65)) drop-shadow(0 0 4px rgba(255,255,255,0.9))" }}
         >Sammy Tweedy</a>
         
-        <p className="text-sm text-neutral-600">
-          © {new Date().getFullYear()} <span className="italic">Sammy Tweedy</span>
+        <p className="times-font text-sm text-neutral-500 inline-flex items-center gap-2">
+          <span>© {new Date().getFullYear()}</span>
+          <img
+            src={sammyLogo}
+            alt="Sammy Tweedy"
+            className="h-3.5 w-auto opacity-65"
+          />
         </p>
       </div>
     </footer>

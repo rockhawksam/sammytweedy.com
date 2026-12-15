@@ -257,26 +257,24 @@ const Releases = () => {
 // ==========================================
 const Footer = () => {
   return (
-    <footer className="pt-4 pb-16 text-center flex flex-col items-center">
+    <footer className="py-16 text-center flex flex-col items-center">
       <div className="container mx-auto px-6 md:px-12 flex flex-col items-center">
-        <div className="lounge-bg border border-white w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
-          <div className="bg-black border border-white px-8 py-5 flex flex-col items-center">
-            <a
-              href="#home"
-              aria-label="Sammy Tweedy — back to top"
-              className="mb-3 hover:opacity-80 transition-opacity"
-            >
-              <img
-                src={sammyStackedLogo}
-                alt="Sammy Tweedy"
-                className="h-16 md:h-20 w-auto"
-              />
-            </a>
+        <div className="bg-black border border-white px-10 py-6 flex flex-col items-center">
+          <a
+            href="#home"
+            aria-label="Sammy Tweedy — back to top"
+            className="mb-3 hover:opacity-80 transition-opacity"
+          >
+            <img
+              src={sammyStackedLogo}
+              alt="Sammy Tweedy"
+              className="h-16 md:h-20 w-auto"
+            />
+          </a>
 
-            <p className="times-font text-base text-white -translate-x-1.5">
-              © {new Date().getFullYear()}
-            </p>
-          </div>
+          <p className="times-font text-base text-white -translate-x-1.5">
+            © {new Date().getFullYear()}
+          </p>
         </div>
       </div>
     </footer>

@@ -304,7 +304,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="trees-bg min-h-screen text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
+    <div className="leather-bg min-h-screen text-foreground overflow-x-hidden selection:bg-white/20 selection:text-white">
       <Navbar showLogo={!heroVisible} />
       <main>
         <Hero titleRef={heroTitleRef} />
